@@ -24,6 +24,7 @@ const ROUTES = [
   { path: '/nosotros', label: 'Nosotros' },
   { path: '/blog', label: 'Blog' },
   { path: '/contacto', label: 'Contacto' },
+  { path: '/privacidad', label: 'Privacidad' },
   { path: '/404', label: '404' },
 ] as const;
 
@@ -357,7 +358,7 @@ for (const route of ROUTES) {
           await burger.click();
           await expect(page.locator('#menu-movil')).toBeVisible();
           await expect(page.locator('#menu-movil [data-menu-link]').first()).toBeVisible();
-          if (route.path !== '/404' && route.path !== '/blog') {
+          if (route.path !== '/404' && route.path !== '/blog' && route.path !== '/privacidad') {
             await expect(page.locator('#menu-movil [aria-current="page"]')).toHaveCount(1);
           }
           await page.keyboard.press('Escape');
@@ -442,5 +443,92 @@ test.describe('Fichas de servicio', () => {
         );
       }
     }
+  });
+});
+
+test.describe('Auditoría técnica', () => {
+  test('canonical y Open Graph usan el mismo formato', async ({ page }) => {
+    for (const path of ['/', '/contacto', '/servicios/podas', '/privacidad']) {
+      await openRoute(page, path);
+      const canonical = (await page.locator('link[rel="canonical"]').getAttribute('href'))?.trim();
+      expect(canonical, `canonical de ${path}`).toMatch(/\/$/);
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+        'content',
+        canonical ?? ''
+      );
+      await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'es_CL');
+    }
+  });
+
+  test('el breadcrumb del JSON-LD coincide con el canonical', async ({ page }) => {
+    await openRoute(page, '/contacto');
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+    const textos = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const breadcrumbs = textos
+      .map(
+        (texto) => JSON.parse(texto) as { '@type'?: string; itemListElement?: { item?: string }[] }
+      )
+      .filter((schema) => schema['@type'] === 'BreadcrumbList');
+
+    expect(breadcrumbs).toHaveLength(1);
+    const items = breadcrumbs[0].itemListElement ?? [];
+    expect(items[items.length - 1]?.item).toBe(canonical);
+  });
+
+  test('/blog no se indexa ni aparece en el sitemap', async ({ request, baseURL }) => {
+    const origin = baseURL ?? `http://127.0.0.1:4331${BASE_PATH}`;
+    const blog = await request.get(new URL(`${BASE_PATH}/blog/`, origin).toString());
+    expect(blog.ok()).toBeTruthy();
+    expect(await blog.text()).toContain('name="robots" content="noindex, nofollow"');
+
+    const sitemap = await request.get(new URL(`${BASE_PATH}/sitemap-0.xml`, origin).toString());
+    expect(sitemap.ok()).toBeTruthy();
+    const xml = await sitemap.text();
+    expect(xml).not.toContain(`${BASE_PATH}/blog/`);
+    expect(xml).toContain(`${BASE_PATH}/privacidad/`);
+  });
+
+  test('el foco usa un color con contraste suficiente sobre fondo claro', async ({ page }) => {
+    await openRoute(page, '/');
+    const color = await page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue('--color-focus').trim()
+    );
+    expect(color).toBe('#2d5a27');
+  });
+
+  test('el menú móvil mantiene el foco entre el botón y el drawer', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await openRoute(page, '/');
+    await page.locator('[data-menu-button]').click();
+
+    for (let paso = 0; paso < 10; paso += 1) {
+      await page.keyboard.press('Tab');
+      const dentro = await page.evaluate(() => {
+        const activo = document.activeElement as HTMLElement | null;
+        return (
+          !!activo &&
+          (activo.hasAttribute('data-menu-button') || activo.closest('#menu-movil') !== null)
+        );
+      });
+      expect(dentro, `foco fuera del menú en el paso ${paso + 1}`).toBeTruthy();
+    }
+  });
+
+  test('el control manual de vídeo sigue visible con movimiento reducido', async ({ page }) => {
+    await openRoute(page, '/trabajos');
+    const toggle = page.locator('[data-video-toggle]').first();
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toBeEnabled();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('la política de privacidad está enlazada y disponible', async ({ page }) => {
+    await openRoute(page, '/contacto');
+    const enlace = page.getByRole('link', { name: 'Política de Privacidad' }).first();
+    await expect(enlace).toHaveAttribute('href', `${BASE_PATH}/privacidad`);
+    await enlace.click();
+    await expect(page).toHaveURL(`${BASE_PATH}/privacidad`);
+    await expect(page.locator('h1')).toContainText('Política de Privacidad');
+    await expect(page.getByText('Ley N° 19.496')).toBeVisible();
   });
 });

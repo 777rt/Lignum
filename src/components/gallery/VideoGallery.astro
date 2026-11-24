@@ -146,11 +146,6 @@ const resolvedItems = await Promise.all(
       });
       video.addEventListener('play', () => syncButton(video, button));
       video.addEventListener('pause', () => syncButton(video, button));
-
-      if (reduced) {
-        video.setAttribute('controls', '');
-        button.hidden = true;
-      }
     }
 
     if (!reduced) {

@@ -3,6 +3,7 @@ import { MessageCircle } from '@lucide/astro';
 import Button from '@/components/ui/Button.astro';
 import { SERVICES } from '@/data/services';
 import { SITE } from '@/data/site';
+import { withBase } from '@/utils/links';
 
 const zonas = [SITE.coverage];
 ---
@@ -11,6 +12,7 @@ const zonas = [SITE.coverage];
   id="formulario-cotizacion"
   class="rounded-lg border border-stone-200/70 bg-surface p-6 md:p-8"
   aria-labelledby="titulo-formulario"
+  method="post"
   novalidate
 >
   <h2 id="titulo-formulario" class="font-display text-2xl font-bold tracking-[-0.01em]">
@@ -21,7 +23,7 @@ const zonas = [SITE.coverage];
   </p>
   <p
     id="cot-estado"
-    class="mt-4 text-sm font-medium text-danger empty:mt-0"
+    class="mt-4 text-sm font-medium empty:mt-0"
     role="status"
     aria-live="polite"
     aria-atomic="true"
@@ -122,7 +124,39 @@ const zonas = [SITE.coverage];
   <p class="field-hint">
     Al enviar, se abrirá WhatsApp con tu mensaje listo. Los datos no se guardan en ningún servidor.
   </p>
+  <p class="field-hint mt-1">
+    Al enviar tus datos autorizas su uso exclusivo para responder tu cotización.{' '}
+    <a
+      href={withBase('/privacidad')}
+      class="underline underline-offset-4 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+    >
+      Política de Privacidad
+    </a>
+    .
+  </p>
 </form>
+
+<noscript>
+  <div class="mt-4 rounded-lg border border-olive-500/40 bg-sage-100 p-4 text-sm text-stone-800">
+    <p class="font-medium">JavaScript no está activo en tu navegador.</p>
+    <p class="mt-2">
+      Para solicitar tu cotización, escríbenos por{' '}
+      <a
+        class="underline underline-offset-4"
+        href="https://wa.me/56995820797"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp al +56 9 9582 0797
+      </a>{' '}
+      o envíanos un correo a{' '}
+      <a class="underline underline-offset-4" href="mailto:lignum.ltda@gmail.com">
+        lignum.ltda@gmail.com
+      </a>
+      .
+    </p>
+  </div>
+</noscript>
 
 <script>
   import { buildWhatsAppMessage, generateWhatsAppLink } from '@/utils/whatsapp';
@@ -132,6 +166,19 @@ const zonas = [SITE.coverage];
   if (formulario) {
     const errores = new Map<string, string>();
     const estado = formulario.querySelector<HTMLElement>('#cot-estado');
+
+    const mostrarEstado = (mensaje: string, tipo: 'error' | 'exito'): void => {
+      if (!estado) return;
+      estado.textContent = mensaje;
+      estado.classList.toggle('text-danger', tipo === 'error');
+      estado.classList.toggle('text-success', tipo === 'exito');
+    };
+
+    const limpiarEstado = (): void => {
+      if (!estado) return;
+      estado.textContent = '';
+      estado.classList.remove('text-danger', 'text-success');
+    };
 
     const marcarError = (id: string, mensaje: string): void => {
       const campo = formulario.querySelector<HTMLElement>(`#${id}`);
@@ -159,12 +206,12 @@ const zonas = [SITE.coverage];
         campo.addEventListener('input', () => {
           errores.delete(campo.id);
           limpiarError(campo.id);
-          if (estado) estado.textContent = '';
+          limpiarEstado();
         });
         campo.addEventListener('change', () => {
           errores.delete(campo.id);
           limpiarError(campo.id);
-          if (estado) estado.textContent = '';
+          limpiarEstado();
         });
       });
 
@@ -187,7 +234,7 @@ const zonas = [SITE.coverage];
       }
 
       if (errores.size > 0) {
-        if (estado) estado.textContent = 'Revisa los campos marcados.';
+        mostrarEstado('Revisa los campos marcados.', 'error');
         const primerError = errores.keys().next().value;
         if (primerError) {
           formulario.querySelector<HTMLElement>(`#${primerError}`)?.focus();
@@ -207,7 +254,7 @@ const zonas = [SITE.coverage];
         lineas.push('', `Teléfono: ${telefono}`);
       }
 
-      if (estado) estado.textContent = 'Abriendo WhatsApp con tu mensaje listo.';
+      mostrarEstado('Abriendo WhatsApp con tu mensaje listo.', 'exito');
       void window.open(
         generateWhatsAppLink(lineas.join('\n').trim()),
         '_blank',

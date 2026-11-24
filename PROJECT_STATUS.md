@@ -115,7 +115,6 @@ public/
 └── og-image.jpg
 
 docs/
-├── referencia-tarjeta-lignum.pdf
 ├── CLIENT_DATA_REQUIRED.md
 ├── IMAGE_AUDIT.md
 ├── LIGHTHOUSE_AUDIT.md

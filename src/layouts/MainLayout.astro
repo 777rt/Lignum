@@ -68,7 +68,7 @@ const ogImage = image ? new URL(withBase(image), SITE.url).toString() : '';
 
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:locale" content={SITE.locale.replace('-', '_')} />
     <meta property="og:title" content={fullTitle} />
     {metaDescription && <meta property="og:description" content={metaDescription} />}
     <meta property="og:url" content={canonical} />

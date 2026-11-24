@@ -12,7 +12,12 @@ export default defineConfig({
   // Ruta base del despliegue: GitHub Pages sirve el repo en /Lignum/.
   // Cambiar a '/' (o eliminar) cuando el sitio viva en un dominio propio en la raíz.
   base: process.env.BASE_PATH ?? '/Lignum',
-  integrations: [sitemap()],
+  trailingSlash: 'always',
+  integrations: [
+    sitemap({
+      filter: (page) => !page.replace(/^https?:\/\/[^/]+/, '').includes('/blog'),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

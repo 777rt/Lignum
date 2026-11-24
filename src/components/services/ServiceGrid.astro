@@ -29,7 +29,13 @@ const { services } = Astro.props;
     demás colapsados) antes del primer render y antes del salto al ancla. */}
 <script is:inline>
   (function () {
-    const hash = decodeURIComponent(window.location.hash.slice(1));
+    const hashCrudo = window.location.hash.slice(1);
+    let hash = hashCrudo;
+    try {
+      hash = decodeURIComponent(hashCrudo);
+    } catch {
+      hash = hashCrudo;
+    }
     if (!hash) return;
     const items = Array.from(document.querySelectorAll('[data-service-item]'));
     const objetivo = items.find((item) => item.getAttribute('data-slug') === hash);
@@ -87,10 +93,18 @@ const { services } = Astro.props;
     });
   }
 
+  function leerHash(): string {
+    const hashCrudo = window.location.hash.slice(1);
+    try {
+      return decodeURIComponent(hashCrudo);
+    } catch {
+      return hashCrudo;
+    }
+  }
+
   window.addEventListener('hashchange', () => {
-    const hash = decodeURIComponent(window.location.hash.slice(1));
     open(
-      entries.find((entry) => entry.slug === hash),
+      entries.find((entry) => entry.slug === leerHash()),
       false
     );
   });

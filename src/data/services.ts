@@ -216,11 +216,3 @@ export const SERVICES: Service[] = [
     status: 'active',
   },
 ];
-
-/** Servicio principal para destacados. */
-export const MAIN_SERVICES: Service[] = SERVICES.filter((s) => s.mainService);
-
-/** Índice por slug para consultas futuras. */
-export function getServiceBySlug(slug: string): Service | undefined {
-  return SERVICES.find((service) => service.slug === slug);
-}

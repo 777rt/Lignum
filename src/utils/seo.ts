@@ -41,10 +41,11 @@ export function buildMetaDescription(description: string | undefined, fallback: 
   return estaPendiente(candidata) ? '' : candidata;
 }
 
-/** URL canónica absoluta a partir de una ruta interna. */
+/** URL canónica absoluta a partir de una ruta interna, siempre con barra final. */
 export function buildCanonicalURL(path: string): string {
   const clean = path.startsWith('/') ? path : `/${path}`;
-  return new URL(withBase(clean), SITE.url).toString();
+  const conBarra = clean.endsWith('/') ? clean : `${clean}/`;
+  return new URL(withBase(conBarra), SITE.url).toString();
 }
 
 /** URL absoluta de un asset interno, respetando el base path del sitio. */

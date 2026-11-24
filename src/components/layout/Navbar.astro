@@ -144,14 +144,14 @@ const isActiveLink = (href: string): boolean =>
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          class="hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive-500"
+          class="hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           WhatsApp
         </a>
         {' · '}
         <a
           href={`tel:${SITE.phone.replace(/\s/g, '')}`}
-          class="hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive-500"
+          class="hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           {SITE.phone}
         </a>
@@ -171,10 +171,11 @@ const isActiveLink = (href: string): boolean =>
     'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
   function focusables(): HTMLElement[] {
-    if (!header || !menu || menu.hasAttribute('hidden')) return [];
-    return Array.from(header.querySelectorAll<HTMLElement>(focusableSelector)).filter(
+    if (!menu || menu.hasAttribute('hidden')) return [];
+    const delDrawer = Array.from(menu.querySelectorAll<HTMLElement>(focusableSelector)).filter(
       (el) => !el.closest('[hidden]') && el.getClientRects().length > 0
     );
+    return boton ? [boton, ...delDrawer] : delDrawer;
   }
 
   function abrir(): void {
@@ -228,15 +229,16 @@ const isActiveLink = (href: string): boolean =>
     const primero = items[0];
     const ultimo = items[items.length - 1];
     const activo = document.activeElement as HTMLElement | null;
-    if (event.shiftKey) {
-      if (activo === primero || !activo || !header?.contains(activo)) {
-        event.preventDefault();
-        ultimo.focus();
-      }
-    } else if (activo === ultimo) {
+
+    if (!activo || !items.includes(activo)) {
       event.preventDefault();
-      primero.focus();
+      (event.shiftKey ? ultimo : primero).focus();
+      return;
     }
+    event.preventDefault();
+    const indice = items.indexOf(activo);
+    const siguiente = event.shiftKey ? indice - 1 : indice + 1;
+    items[(siguiente + items.length) % items.length].focus();
   });
 
   // Al pasar a desktop, el panel móvil no debe quedarse abierto.
