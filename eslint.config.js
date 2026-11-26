@@ -6,7 +6,7 @@ import globals from 'globals';
 
 export default [
   {
-    ignores: ['dist/**', '.astro/**', 'node_modules/**', 'src/env.d.ts'],
+    ignores: ['dist/**', '.astro/**', 'node_modules/**', '.opencode/**', 'src/env.d.ts'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

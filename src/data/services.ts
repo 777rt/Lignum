@@ -42,6 +42,8 @@ export type Service = {
   includes: string[];
   mainService?: boolean;
   status: 'active';
+  faqs?: { q: string; a: string }[];
+  relatedSlugs?: string[];
 };
 
 export const SERVICES: Service[] = [
@@ -49,7 +51,7 @@ export const SERVICES: Service[] = [
     slug: 'mantencion-de-areas-verdes-y-jardines',
     name: 'Mantención de áreas verdes y jardines',
     shortDescription: `Corte de césped, orillado, fertilización, control de malezas y cuidado de plantas en jardines y áreas verdes de ${SITE.coverage}.`,
-    description: `Realizamos la mantención de jardines y áreas verdes en ${SITE.coverage}: corte de césped, orillado, fertilización, control de malezas y reposición de plantas. Adaptamos la intervención a cada espacio y dejamos el área ordenada, con los residuos vegetales retirados al terminar el trabajo.`,
+    description: `Realizamos la mantención integral de jardines y áreas verdes en ${SITE.coverage}. Nuestro proceso comienza con una evaluación previa, ya sea en terreno o mediante fotografías enviadas por WhatsApp, para entender las necesidades del espacio. Luego coordinamos la fecha y llevamos el equipamiento adecuado: cortadoras, bordeadoras, fertilizantes y herramientas para control de malezas. Ejecutamos el corte de césped, orillado, fertilización y reposición de plantas con cuidado de no dañar especies existentes. Al finalizar, realizamos una limpieza completa del área y retiramos todos los residuos vegetales, dejando el jardín listo para disfrutar.`,
     icon: 'sprout',
     image: imgJardines,
     imageAlt: 'Área verde con líneas de corte recientes junto a un muro',
@@ -83,12 +85,27 @@ export const SERVICES: Service[] = [
     ],
     mainService: true,
     status: 'active',
+    faqs: [
+      {
+        q: '¿Con qué frecuencia recomiendan la mantención?',
+        a: 'Depende del tipo de césped y la estación, pero generalmente cada 2 a 4 semanas en temporada de crecimiento.',
+      },
+      {
+        q: '¿Incluyen el retiro de residuos en el precio?',
+        a: 'Sí, el retiro de residuos vegetales está incluido en la cotización.',
+      },
+      {
+        q: '¿Pueden atender condominios y empresas?',
+        a: 'Sí, atendemos particulares, condominios y empresas en toda la Región Metropolitana de Santiago.',
+      },
+    ],
+    relatedSlugs: ['desmalezado', 'paisajismo'],
   },
   {
     slug: 'desmalezado',
     name: 'Desmalezado',
     shortDescription: `Limpieza de patios, antejardines y terrenos con eliminación de maleza y retiro de residuos vegetales en ${SITE.coverage}.`,
-    description: `Ejecutamos desmalezado en patios, antejardines, muros y caminos de ${SITE.coverage}. Retiramos maleza y vegetación no deseada, limpiamos el terreno y dejamos el material vegetal retirado para su disposición, según lo acordado con el cliente.`,
+    description: `Realizamos desmalezado profesional en patios, antejardines, muros, caminos y terrenos en ${SITE.coverage}. El proceso inicia con una evaluación (presencial o por fotos) para dimensionar la maleza y definir la maquinaria adecuada (desbrozadoras, motoguadañas, herramientas manuales). Cortamos y extraemos la maleza desde la raíz, limpiamos muros, canteras y accesos, y retiramos todo el material vegetal según lo acordado. Entregamos el terreno limpio, ordenado y listo para su uso o para una posterior mantención.`,
     icon: 'trees',
     image: imgDesmalezadoResiduos,
     imageAlt: 'Residuos vegetales retirados tras la limpieza',
@@ -125,12 +142,27 @@ export const SERVICES: Service[] = [
       'Entrega del terreno limpio y ordenado',
     ],
     status: 'active',
+    faqs: [
+      {
+        q: '¿Qué pasa con los residuos después del desmalezado?',
+        a: 'Los residuos vegetales se retiran y disponen en puntos autorizados, incluido en el servicio.',
+      },
+      {
+        q: '¿Pueden desmalezar terrenos con pendiente?',
+        a: 'Sí, contamos con equipo y personal capacitado para trabajar en terrenos con pendiente y acceso difícil.',
+      },
+      {
+        q: '¿Ofrecen mantención periódica después del desmalezado?',
+        a: 'Sí, podemos programar visitas periódicas para control de malezas y mantención del área.',
+      },
+    ],
+    relatedSlugs: ['mantencion-de-areas-verdes-y-jardines', 'paisajismo'],
   },
   {
     slug: 'paisajismo',
     name: 'Paisajismo',
     shortDescription: `Diseño y ejecución de áreas verdes, preparación de suelo, instalación de césped y senderos en ${SITE.coverage}.`,
-    description: `Diseñamos y ejecutamos intervenciones de paisajismo en ${SITE.coverage}: preparación de suelo, instalación de césped, senderos y plantación de arbustos y gramíneas. Seleccionamos especies adecuadas al espacio y coordinamos la entrega del terreno listo para su uso.`,
+    description: `Diseñamos y ejecutamos proyectos de paisajismo en ${SITE.coverage}: desde la preparación y nivelación del suelo, instalación de césped en rollos o siembra, creación de senderos y canteras, hasta la plantación de arbustos, gramíneas y árboles ornamentales. Seleccionamos especies según el microclima, exposición solar y uso del espacio. Coordinamos cada etapa para minimizar molestias y entregamos el terreno listo para disfrutar, con riego inicial y recomendaciones de cuidado.`,
     icon: 'pencil-ruler',
     image: imgPaisajismo,
     imageAlt: 'Sendero de piedras entre arbustos y gramíneas',
@@ -171,12 +203,27 @@ export const SERVICES: Service[] = [
       'Limpieza final del área',
     ],
     status: 'active',
+    faqs: [
+      {
+        q: '¿Diseñan el jardín o solo instalan?',
+        a: 'Ofrecemos tanto el diseño como la ejecución, adaptándonos a tus ideas o proponiendo opciones según el espacio.',
+      },
+      {
+        q: '¿Qué tipo de césped instalan?',
+        a: 'Trabajamos con césped en rollos de especies adaptadas a la zona central de Chile (festuca, ballico, etc.) y también siembra según el caso.',
+      },
+      {
+        q: '¿Incluyen sistema de riego?',
+        a: 'La instalación de riego automático se cotiza por separado según el diseño del proyecto.',
+      },
+    ],
+    relatedSlugs: ['mantencion-de-areas-verdes-y-jardines', 'desmalezado'],
   },
   {
     slug: 'podas',
     name: 'Podas',
     shortDescription: `Poda de árboles, palmeras, arbustos y cercos vivos con equipamiento de seguridad en ${SITE.coverage}.`,
-    description: `Realizamos podas de árboles, palmeras, arbustos y cercos vivos en ${SITE.coverage}. El trabajo considera el uso de equipamiento de seguridad, el corte controlado de las ramas y la limpieza del área, con retiro del material vegetal según lo acordado.`,
+    description: `Realizamos podas de formación, mantenimiento y seguridad en árboles, palmeras, arbustos y cercos vivos en ${SITE.coverage}. Evaluamos el estado fitosanitario y la estructura del ejemplar para definir los cortes necesarios. Utilizamos equipamiento de seguridad certificado (arneses, cascos, protección ocular) y técnicas de arboricultura para cortes controlados que preserven la salud del árbol. Al finalizar, limpiamos el área y retiramos los residuos vegetales según lo acordado.`,
     icon: 'scissors',
     image: imgPodas,
     imageAlt: 'Podador cortando el tronco de una palmera con motosierra',
@@ -197,12 +244,27 @@ export const SERVICES: Service[] = [
       'Limpieza y retiro de residuos vegetales',
     ],
     status: 'active',
+    faqs: [
+      {
+        q: '¿Podan palmeras de gran altura?',
+        a: 'Sí, contamos con arboristas certificados y equipo para poda en altura de palmeras y árboles de gran porte.',
+      },
+      {
+        q: '¿La poda incluye retiro de ramas?',
+        a: 'Sí, el retiro de residuos vegetales está incluido en la cotización.',
+      },
+      {
+        q: '¿Cuándo es la mejor época para podar?',
+        a: 'Depende de la especie; en general, finales de invierno o principios de primavera, pero evaluamos cada caso.',
+      },
+    ],
+    relatedSlugs: ['tala-de-arboles'],
   },
   {
     slug: 'tala-de-arboles',
     name: 'Tala de árboles',
     shortDescription: `Tala y extracción controlada de árboles en casas, patios y terrenos de ${SITE.coverage}.`,
-    description: `Realizamos tala y extracción controlada de árboles en ${SITE.coverage}. Coordinamos la intervención, cortamos y bajamos el árbol por tramos cuando el espacio lo requiere y retiramos los restos de madera y follaje según lo acordado con el cliente.`,
+    description: `Realizamos tala y extracción controlada de árboles en ${SITE.coverage}. Previamente evaluamos el árbol, su entorno, riesgos y accesos. Planificamos la dirección de caída y, si el espacio es reducido, desmontamos el árbol por tramos usando técnicas de rigging y poleas. Cortamos con motosierras profesionales, bajamos las secciones de forma segura y retiramos la madera, el follaje y los restos según lo acordado. Dejamos el área limpia y segura.`,
     icon: 'leaf',
     image: imgTala,
     imageAlt: 'Tronco de palmera derribado en una ladera siendo cortado',
@@ -214,5 +276,20 @@ export const SERVICES: Service[] = [
       'Retiro de restos según lo acordado',
     ],
     status: 'active',
+    faqs: [
+      {
+        q: '¿Necesito permiso municipal para talar un árbol?',
+        a: 'Depende de la comuna y la especie; te orientamos sobre los trámites y, si corresponde, gestionamos la autorización.',
+      },
+      {
+        q: '¿Qué hacen con la madera?',
+        a: 'La madera se corta en trozos manejables y se retira; si el cliente desea conservarla, la dejamos apilada en el lugar.',
+      },
+      {
+        q: '¿Es peligroso talar cerca de la casa?',
+        a: 'Tomamos todas las medidas de seguridad: evaluación de riesgos, zona de exclusión, seguros y personal certificado.',
+      },
+    ],
+    relatedSlugs: ['podas'],
   },
 ];

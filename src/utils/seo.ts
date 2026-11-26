@@ -55,12 +55,16 @@ function buildAssetURL(path: string): string {
 
 /** Schema.org: Organización. */
 export function buildOrganizationSchema(): JsonLd {
+  const siteUrl = buildCanonicalURL('/');
+  const organizationId = `${siteUrl}#organization`;
+
   return {
     '@context': 'https://schema.org',
+    '@id': organizationId,
     '@type': 'Organization',
     name: SITE.name,
     legalName: SITE.legalName,
-    url: buildCanonicalURL('/'),
+    url: siteUrl,
     logo: buildAssetURL(SITE.logo.path),
     email: SITE.email,
     sameAs: [SITE.instagramUrl],
@@ -68,7 +72,7 @@ export function buildOrganizationSchema(): JsonLd {
       '@type': 'ContactPoint',
       telephone: SITE.phone,
       contactType: 'customer service',
-      areaServed: 'CL',
+      areaServed: 'Región Metropolitana de Santiago',
       availableLanguage: ['es'],
     },
   };
@@ -123,13 +127,20 @@ export function buildLocalBusinessSchema(): JsonLd {
     });
   }
 
+  const siteUrl = buildCanonicalURL('/');
+  const businessId = `${siteUrl}#business`;
+
+  // Usar una fotografía real de trabajo (og-image.jpg) en lugar del logo si está disponible
+  const workImageUrl = new URL(withBase('/og-image.jpg'), SITE.url).toString();
+
   return {
     '@context': 'https://schema.org',
-    '@type': ['LocalBusiness', 'ProfessionalService'],
+    '@id': businessId,
+    '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
     name: SITE.name,
     legalName: SITE.legalName,
-    image: buildAssetURL(SITE.logo.path),
-    url: buildCanonicalURL('/'),
+    image: workImageUrl,
+    url: siteUrl,
     telephone: SITE.phone,
     email: SITE.email,
     address: {
@@ -137,33 +148,59 @@ export function buildLocalBusinessSchema(): JsonLd {
       addressRegion: 'Región Metropolitana',
       addressCountry: 'CL',
     },
-    areaServed: {
-      '@type': 'Place',
-      name: SITE.coverage,
-    },
+    areaServed: [
+      {
+        '@type': 'City',
+        name: 'Santiago',
+        addressCountry: 'CL',
+      },
+      {
+        '@type': 'AdministrativeArea',
+        name: 'Región Metropolitana de Santiago',
+        addressCountry: 'CL',
+      },
+    ],
     openingHoursSpecification: horarios,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: SITE.phone,
+      contactType: 'customer service',
+      areaServed: 'Región Metropolitana de Santiago',
+      availableLanguage: ['es'],
+    },
   };
 }
 
 /** Schema.org: servicio individual. */
 export function buildServiceSchema(service: Service): JsonLd {
+  const siteUrl = buildCanonicalURL('/');
+  const businessId = `${siteUrl}#business`;
+  const serviceUrl = buildCanonicalURL(`/servicios/${service.slug}`);
+  const serviceId = `${serviceUrl}#service`;
+
   return {
     '@context': 'https://schema.org',
+    '@id': serviceId,
     '@type': 'Service',
     name: service.name,
     description: service.description,
     serviceType: service.name,
-    url: buildCanonicalURL(`/servicios/${service.slug}`),
+    url: serviceUrl,
     provider: {
-      '@type': 'Organization',
-      name: SITE.name,
-      legalName: SITE.legalName,
-      url: buildCanonicalURL('/'),
+      '@id': businessId,
     },
-    areaServed: {
-      '@type': 'Place',
-      name: SITE.coverage,
-    },
+    areaServed: [
+      {
+        '@type': 'City',
+        name: 'Santiago',
+        addressCountry: 'CL',
+      },
+      {
+        '@type': 'AdministrativeArea',
+        name: 'Región Metropolitana de Santiago',
+        addressCountry: 'CL',
+      },
+    ],
   };
 }
 

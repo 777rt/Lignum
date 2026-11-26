@@ -70,7 +70,7 @@ export const SITE = {
     days: 'Lunes a Domingo',
     range: '08:00 - 19:00',
   },
-  coverage: 'Región Metropolitana y sus alrededores',
+  coverage: 'la Región Metropolitana de Santiago',
   navigation: [
     { label: 'Inicio', href: '/' },
     { label: 'Servicios', href: '/servicios' },
