@@ -41,7 +41,9 @@ type Diagnostics = {
 };
 
 function routeTarget(path: string): string {
-  return `${BASE_PATH}${path === '/' ? '/' : path}`;
+  // Con trailingSlash: 'always', las rutas de página terminan en /
+  const withSlash = path === '/' ? '/' : `${path}/`;
+  return `${BASE_PATH}${withSlash}`;
 }
 
 async function openRoute(
@@ -109,7 +111,7 @@ for (const route of ROUTES) {
         expect(response?.status()).toBe(200);
       }
       await expect(page).toHaveURL(
-        new RegExp(`${BASE_PATH}${route.path === '/' ? '/?' : route.path}`)
+        new RegExp(`${BASE_PATH}${route.path === '/' ? '/?' : `${route.path}/`}`)
       );
 
       const title = (await page.title()).trim();
@@ -439,7 +441,7 @@ test.describe('Fichas de servicio', () => {
 
       for (const slug of SERVICE_SLUGS) {
         expect(hrefs, `${path} debe enlazar /servicios/${slug}`).toContain(
-          `${BASE_PATH}/servicios/${slug}`
+          `${BASE_PATH}/servicios/${slug}/`
         );
       }
     }
@@ -525,9 +527,9 @@ test.describe('Auditoría técnica', () => {
   test('la política de privacidad está enlazada y disponible', async ({ page }) => {
     await openRoute(page, '/contacto');
     const enlace = page.getByRole('link', { name: 'Política de Privacidad' }).first();
-    await expect(enlace).toHaveAttribute('href', `${BASE_PATH}/privacidad`);
+    await expect(enlace).toHaveAttribute('href', `${BASE_PATH}/privacidad/`);
     await enlace.click();
-    await expect(page).toHaveURL(`${BASE_PATH}/privacidad`);
+    await expect(page).toHaveURL(`${BASE_PATH}/privacidad/`);
     await expect(page.locator('h1')).toContainText('Política de Privacidad');
     await expect(page.getByText('Ley N° 19.496')).toBeVisible();
   });
