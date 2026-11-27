@@ -23,7 +23,6 @@ import imgPodaSetoPoste from '@/assets/images/podas/poda-seto-alto-poste.webp';
 import imgPodaArbolAltura from '@/assets/images/podas/poda-arbol-altura.webp';
 
 import imgTalaPalmeraSierra from '@/assets/images/tala-de-arboles/tala-palmera-sierra.webp';
-import imgTalaRestos from '@/assets/images/tala-de-arboles/tala-restos-arbol-talado.webp';
 import { SITE } from '@/data/site';
 
 export type ServicePhoto = {
@@ -271,8 +270,8 @@ export const SERVICES: Service[] = [
     imageAlt: 'Trabajador talando una palmera en una ladera con motosierra',
     gallery: [
       {
-        src: imgTalaRestos,
-        alt: 'Restos de árbol talado y bolsas de residuos listos para retirar',
+        src: imgTalaPalmeraSierra,
+        alt: 'Trabajador talando una palmera en una ladera con motosierra',
       },
     ],
     includes: [
