@@ -1,28 +1,32 @@
-import imgCespedNeumaticos from '@/assets/images/paisajismo/cesped-desparejo-neumaticos.jpeg';
-import imgCespedRastrillo from '@/assets/images/mantencion-de-areas-verdes-y-jardines/cesped-desparejo-rastrillo.jpeg';
-import imgDesmalezadoCaseta from '@/assets/images/desmalezado/desmalezado-malezas-caseta.jpeg';
-import imgDesmalezadoMalezas from '@/assets/images/desmalezado/desmalezado-malezas-desbrozadora.jpeg';
-import imgDesmalezadoMuro from '@/assets/images/desmalezado/desmalezado-malezas-altas-muro.jpeg';
-import imgDesmalezadoResiduos from '@/assets/images/desmalezado/desmalezado-residuos-retirados.jpeg';
-import imgJardines from '@/assets/images/mantencion-de-areas-verdes-y-jardines/mantencion-area-verde-lineas-corte.jpeg';
-import imgLimpiezaCamino from '@/assets/images/desmalezado/limpieza-camino-placas-residuos.jpeg';
-import imgMalezasFlores from '@/assets/images/desmalezado/malezas-flores-moradas-muro.jpeg';
-import imgMantencionPatio from '@/assets/images/mantencion-de-areas-verdes-y-jardines/mantencion-patio-estrecho-residuos.jpeg';
-import imgPaisajismo from '@/assets/images/paisajismo/paisajismo-sendero-piedras.jpeg';
-import imgPaisajismoVertical from '@/assets/images/paisajismo/paisajismo-sendero-piedras-vertical.jpeg';
-import imgPatioCitrico from '@/assets/images/mantencion-de-areas-verdes-y-jardines/patio-citrico-cesped-arbustos.jpeg';
-import imgPatioLateral from '@/assets/images/mantencion-de-areas-verdes-y-jardines/patio-lateral-cesped-seco.jpeg';
-import imgPatioMalezas from '@/assets/images/desmalezado/patio-malezas-manguera-enredada.jpeg';
-import imgPatioPosterior from '@/assets/images/mantencion-de-areas-verdes-y-jardines/patio-posterior-arboles-cesped.jpeg';
-import imgPodaPalmeraPoster from '@/assets/images/podas/video-poda-palmera-poster.jpg';
-import imgPodas from '@/assets/images/podas/poda-palmera-motosierra-tronco.jpeg';
-import imgPodasAltura from '@/assets/images/podas/poda-palmera-arbolista-altura.jpeg';
-import imgResultadoCesped from '@/assets/images/paisajismo/resultado-instalacion-cesped.jpeg';
-import imgRollosTrabajador from '@/assets/images/paisajismo/instalacion-cesped-rollos-trabajador.jpeg';
-import imgRollosVivienda from '@/assets/images/paisajismo/instalacion-cesped-rollos-vivienda.jpeg';
-import imgTala from '@/assets/images/tala-de-arboles/video-poda-tronco-ladera-poster.jpg';
-import imgTerrenoAmplio from '@/assets/images/paisajismo/preparacion-terreno-area-amplia.jpeg';
-import imgTerrenoPreparado from '@/assets/images/paisajismo/preparacion-terreno-suelo-preparado.jpeg';
+import imgCortesCespedPiscina from '@/assets/images/mantencion-de-areas-verdes-y-jardines/mantencion-cesped-cortacesped-piscina.jpeg';
+import imgAreaVerdeLineasCorte from '@/assets/images/mantencion-de-areas-verdes-y-jardines/mantencion-area-verde-lineas-corte.jpeg';
+import imgPatioEstrechoResiduos from '@/assets/images/mantencion-de-areas-verdes-y-jardines/mantencion-patio-estrecho-residuos.jpeg';
+import imgPovCortePerro from '@/assets/images/mantencion-de-areas-verdes-y-jardines/mantencion-cesped-pov-corte-perro.jpeg';
+import imgJardinPerros from '@/assets/images/mantencion-de-areas-verdes-y-jardines/jardin-cesped-cortado-perros.jpeg';
+
+import imgDesmalezadoMuroVerde from '@/assets/images/general/desmalezado/desmalezado-malezas-altas-muro-verde.webp';
+import imgDesmalezadoPersonaPatio from '@/assets/images/general/desmalezado/desmalezado-persona-patio-hierba-alta.webp';
+import imgDesmalezadoMalezasVereda from '@/assets/images/general/desmalezado/desmalezado-malezas-vereda.webp';
+import imgDesmalezadoMalezaAltaReja from '@/assets/images/general/desmalezado/desmalezado-maleza-alta-reja.webp';
+import imgDesmalezadoPatioMalezasAltas from '@/assets/images/general/desmalezado/desmalezado-patio-malezas-altas.webp';
+import imgDesmalezadoHierbaMuroBlanco from '@/assets/images/general/desmalezado/desmalezado-hierba-muro-blanco.webp';
+import imgDesmalezadoTerrenoObra from '@/assets/images/general/desmalezado/desmalezado-terreno-obra.webp';
+
+import imgPaisajismoSenderoPiedra from '@/assets/images/paisajismo/paisajismo-sendero-piedra.webp';
+import imgPaisajismoRiegoTuberias from '@/assets/images/paisajismo/paisajismo-riego-tuberias.webp';
+import imgPaisajismoCespedPiscina from '@/assets/images/paisajismo/paisajismo-cesped-piscina.webp';
+import imgPaisajismoCaminosGrava from '@/assets/images/paisajismo/paisajismo-caminos-grava-instalacion.webp';
+import imgPaisajismoSenderoGrava from '@/assets/images/paisajismo/paisajismo-sendero-grava-plantas.webp';
+import imgPaisajismoArriateFlores from '@/assets/images/paisajismo/paisajismo-arriate-flores.webp';
+
+import imgPodaPalmeraCuerda from '@/assets/images/podas/poda-palmera-altura-cuerda.webp';
+import imgPodaArbolCuerdas from '@/assets/images/podas/poda-arbol-cuerdas.webp';
+import imgPodaSetoEscalera from '@/assets/images/podas/poda-seto-alto-escalera.webp';
+import imgPodaSetoPoste from '@/assets/images/podas/poda-seto-alto-poste.webp';
+import imgPosterPalmera from '@/assets/images/podas/video-poda-palmera-poster.webp';
+
+import imgTalaPalmeraSierra from '@/assets/images/tala-de-arboles/tala-palmera-sierra.webp';
+import imgTalaRestos from '@/assets/images/tala-de-arboles/tala-restos-arbol-talado.webp';
 import { SITE } from '@/data/site';
 
 export type ServicePhoto = {
@@ -53,28 +57,28 @@ export const SERVICES: Service[] = [
     shortDescription: `Corte de césped, orillado, fertilización, control de malezas y cuidado de plantas en jardines y áreas verdes de ${SITE.coverage}.`,
     description: `Realizamos la mantención integral de jardines y áreas verdes en ${SITE.coverage}. Nuestro proceso comienza con una evaluación previa, ya sea en terreno o mediante fotografías enviadas por WhatsApp, para entender las necesidades del espacio. Luego coordinamos la fecha y llevamos el equipamiento adecuado: cortadoras, bordeadoras, fertilizantes y herramientas para control de malezas. Ejecutamos el corte de césped, orillado, fertilización y reposición de plantas con cuidado de no dañar especies existentes. Al finalizar, realizamos una limpieza completa del área y retiramos todos los residuos vegetales, dejando el jardín listo para disfrutar.`,
     icon: 'sprout',
-    image: imgJardines,
-    imageAlt: 'Área verde con líneas de corte recientes junto a un muro',
+    image: imgCortesCespedPiscina,
+    imageAlt: 'Césped recién cortado junto a una pileta con terraza',
     gallery: [
       {
-        src: imgPatioCitrico,
-        alt: 'Patio con árbol cítrico y césped',
+        src: imgAreaVerdeLineasCorte,
+        alt: 'Área verde con líneas de corte recientes junto a un muro',
       },
       {
-        src: imgPatioPosterior,
-        alt: 'Patio posterior con árboles y césped',
+        src: imgPatioEstrechoResiduos,
+        alt: 'Patio estrecho limpiado durante la mantención',
       },
       {
-        src: imgCespedRastrillo,
-        alt: 'Césped desparejo siendo alisado con rastrillo',
+        src: imgPovCortePerro,
+        alt: 'Vista en primera persona cortando el césped con el perro descansando',
       },
       {
-        src: imgPatioLateral,
-        alt: 'Patio lateral con césped seco',
+        src: imgJardinPerros,
+        alt: 'Jardín residencial con césped recién cortado y perros sobre el pasto',
       },
       {
-        src: imgMantencionPatio,
-        alt: 'Patio estrecho durante la mantención',
+        src: imgCortesCespedPiscina,
+        alt: 'Césped cortado en franjas junto a la pileta',
       },
     ],
     includes: [
@@ -107,32 +111,32 @@ export const SERVICES: Service[] = [
     shortDescription: `Limpieza de patios, antejardines y terrenos con eliminación de maleza y retiro de residuos vegetales en ${SITE.coverage}.`,
     description: `Realizamos desmalezado profesional en patios, antejardines, muros, caminos y terrenos en ${SITE.coverage}. El proceso inicia con una evaluación (presencial o por fotos) para dimensionar la maleza y definir la maquinaria adecuada (desbrozadoras, motoguadañas, herramientas manuales). Cortamos y extraemos la maleza desde la raíz, limpiamos muros, canteras y accesos, y retiramos todo el material vegetal según lo acordado. Entregamos el terreno limpio, ordenado y listo para su uso o para una posterior mantención.`,
     icon: 'trees',
-    image: imgDesmalezadoResiduos,
-    imageAlt: 'Residuos vegetales retirados tras la limpieza',
+    image: imgDesmalezadoMuroVerde,
+    imageAlt: 'Maleza alta retirada junto a un muro verde',
     gallery: [
       {
-        src: imgDesmalezadoMalezas,
-        alt: 'Desbroce de maleza junto a una caseta',
+        src: imgDesmalezadoPersonaPatio,
+        alt: 'Desmalezado de patio con hierba alta y herramientas',
       },
       {
-        src: imgDesmalezadoMuro,
-        alt: 'Maleza alta junto a un muro',
+        src: imgDesmalezadoMalezasVereda,
+        alt: 'Maleza alta cortada junto a una reja',
       },
       {
-        src: imgDesmalezadoCaseta,
-        alt: 'Terreno con maleza junto a una caseta',
+        src: imgDesmalezadoMalezaAltaReja,
+        alt: 'Maleza alta en el borde de una vereda',
       },
       {
-        src: imgLimpiezaCamino,
-        alt: 'Camino limpio con placas y residuos retirados',
+        src: imgDesmalezadoPatioMalezasAltas,
+        alt: 'Patio con maleza alta retirada junto al muro',
       },
       {
-        src: imgMalezasFlores,
-        alt: 'Maleza con flores moradas junto a un muro',
+        src: imgDesmalezadoHierbaMuroBlanco,
+        alt: 'Hierba crecida junto a muro blanco',
       },
       {
-        src: imgPatioMalezas,
-        alt: 'Patio con maleza y manguera en el suelo',
+        src: imgDesmalezadoTerrenoObra,
+        alt: 'Terreno con pala y bolsa de sustrato listo para obra',
       },
     ],
     includes: [
@@ -164,36 +168,32 @@ export const SERVICES: Service[] = [
     shortDescription: `Diseño y ejecución de áreas verdes, preparación de suelo, instalación de césped y senderos en ${SITE.coverage}.`,
     description: `Diseñamos y ejecutamos proyectos de paisajismo en ${SITE.coverage}: desde la preparación y nivelación del suelo, instalación de césped en rollos o siembra, creación de senderos y canteras, hasta la plantación de arbustos, gramíneas y árboles ornamentales. Seleccionamos especies según el microclima, exposición solar y uso del espacio. Coordinamos cada etapa para minimizar molestias y entregamos el terreno listo para disfrutar, con riego inicial y recomendaciones de cuidado.`,
     icon: 'pencil-ruler',
-    image: imgPaisajismo,
-    imageAlt: 'Sendero de piedras entre arbustos y gramíneas',
+    image: imgPaisajismoSenderoPiedra,
+    imageAlt: 'Sendero de piedra entre arbustos y gramíneas',
     gallery: [
       {
-        src: imgPaisajismoVertical,
-        alt: 'Sendero de piedras visto en formato vertical',
+        src: imgPaisajismoSenderoPiedra,
+        alt: 'Sendero de piedra entre arbustos y gramíneas',
       },
       {
-        src: imgTerrenoPreparado,
-        alt: 'Terreno rastrillado y preparado con pala y sustrato',
+        src: imgPaisajismoRiegoTuberias,
+        alt: 'Tuberías de riego azul instaladas sobre tierra preparada',
       },
       {
-        src: imgTerrenoAmplio,
-        alt: 'Área amplia de terreno preparada para paisajismo',
+        src: imgPaisajismoCespedPiscina,
+        alt: 'Césped verde recién instalado junto a muros y pileta',
       },
       {
-        src: imgRollosVivienda,
-        alt: 'Rollos de césped apilados junto a una vivienda',
+        src: imgPaisajismoCaminosGrava,
+        alt: 'Caminos de gravilla y canteros de tierra preparados',
       },
       {
-        src: imgRollosTrabajador,
-        alt: 'Trabajador acomodando rollos de césped en un patio',
+        src: imgPaisajismoSenderoGrava,
+        alt: 'Sendero de hormigón con cama de grava y plantas',
       },
       {
-        src: imgCespedNeumaticos,
-        alt: 'Césped desparejo con marcas de neumáticos',
-      },
-      {
-        src: imgResultadoCesped,
-        alt: 'Césped recién instalado junto a un muro',
+        src: imgPaisajismoArriateFlores,
+        alt: 'Arriate con plantas y flores coloridas',
       },
     ],
     includes: [
@@ -225,15 +225,27 @@ export const SERVICES: Service[] = [
     shortDescription: `Poda de árboles, palmeras, arbustos y cercos vivos con equipamiento de seguridad en ${SITE.coverage}.`,
     description: `Realizamos podas de formación, mantenimiento y seguridad en árboles, palmeras, arbustos y cercos vivos en ${SITE.coverage}. Evaluamos el estado fitosanitario y la estructura del ejemplar para definir los cortes necesarios. Utilizamos equipamiento de seguridad certificado (arneses, cascos, protección ocular) y técnicas de arboricultura para cortes controlados que preserven la salud del árbol. Al finalizar, limpiamos el área y retiramos los residuos vegetales según lo acordado.`,
     icon: 'scissors',
-    image: imgPodas,
-    imageAlt: 'Podador cortando el tronco de una palmera con motosierra',
+    image: imgPodaPalmeraCuerda,
+    imageAlt: 'Podador en altura podando una palmera con cuerdas de seguridad',
     gallery: [
       {
-        src: imgPodasAltura,
-        alt: 'Trabajador arborizado en una palmera con equipo de seguridad',
+        src: imgPodaPalmeraCuerda,
+        alt: 'Podador en altura podando una palmera con cuerdas de seguridad',
       },
       {
-        src: imgPodaPalmeraPoster,
+        src: imgPodaArbolCuerdas,
+        alt: 'Arborista podando la copa de un árbol alto con cuerda',
+      },
+      {
+        src: imgPodaSetoEscalera,
+        alt: 'Jardinero podando un seto alto desde una escalera',
+      },
+      {
+        src: imgPodaSetoPoste,
+        alt: 'Operario podando un seto alto junto a un poste',
+      },
+      {
+        src: imgPosterPalmera,
         alt: 'Poda de palmera con motosierra en altura',
       },
     ],
@@ -266,9 +278,14 @@ export const SERVICES: Service[] = [
     shortDescription: `Tala y extracción controlada de árboles en casas, patios y terrenos de ${SITE.coverage}.`,
     description: `Realizamos tala y extracción controlada de árboles en ${SITE.coverage}. Previamente evaluamos el árbol, su entorno, riesgos y accesos. Planificamos la dirección de caída y, si el espacio es reducido, desmontamos el árbol por tramos usando técnicas de rigging y poleas. Cortamos con motosierras profesionales, bajamos las secciones de forma segura y retiramos la madera, el follaje y los restos según lo acordado. Dejamos el área limpia y segura.`,
     icon: 'leaf',
-    image: imgTala,
-    imageAlt: 'Tronco de palmera derribado en una ladera siendo cortado',
-    gallery: [],
+    image: imgTalaPalmeraSierra,
+    imageAlt: 'Trabajador talando una palmera en una ladera con motosierra',
+    gallery: [
+      {
+        src: imgTalaRestos,
+        alt: 'Restos de árbol talado y bolsas de residuos listos para retirar',
+      },
+    ],
     includes: [
       'Evaluación previa del árbol y del entorno',
       'Corte controlado y bajada por tramos',
