@@ -2,32 +2,61 @@ import imgCortesCespedPiscina from '@/assets/images/mantencion-de-areas-verdes-y
 import imgAreaVerdeLineasCorte from '@/assets/images/mantencion-de-areas-verdes-y-jardines/mantencion-area-verde-lineas-corte.jpeg';
 import imgCanteraLimpia from '@/assets/images/mantencion-de-areas-verdes-y-jardines/jardineria-cantera-limpia-clivo.jpeg';
 import imgCanteraEstrelicias from '@/assets/images/mantencion-de-areas-verdes-y-jardines/jardineria-limpieza-cantera-estrelicias.jpeg';
-import imgPatioCitricoArbustos from '@/assets/images/mantencion-de-areas-verdes-y-jardines/patio-citrico-cesped-arbustos.jpeg';
+import imgLogoArboles from '@/assets/images/mantencion-de-areas-verdes-y-jardines/marca-logo-arboles-negro.webp';
+import imgJardinPiscinaMontanas from '@/assets/images/mantencion-de-areas-verdes-y-jardines/jardin-residencial-piscina-montanas.jpeg';
+import imgJardinCespedPerros from '@/assets/images/mantencion-de-areas-verdes-y-jardines/jardin-cesped-cortado-perros.jpeg';
 
-import imgDesmalezadoPersonaPatio from '@/assets/images/general/desmalezado/desmalezado-persona-patio-hierba-alta.webp';
-import imgDesmalezadoMuroVerde from '@/assets/images/general/desmalezado/desmalezado-malezas-altas-muro-verde.webp';
-import imgDesmalezadoPatioHierbaCortada from '@/assets/images/general/desmalezado/desmalezado-patio-hierba-cortada.webp';
-import imgDesmalezadoMalezasVereda from '@/assets/images/general/desmalezado/desmalezado-malezas-vereda.webp';
-import imgDesmalezadoTerrenoObra from '@/assets/images/general/desmalezado/desmalezado-terreno-obra.webp';
+import imgDesmalezadoPersonaPatio from '@/assets/images/desmalezado/desmalezado-persona-patio-hierba-alta.webp';
+import imgDesmalezadoMuroVerde from '@/assets/images/desmalezado/desmalezado-malezas-altas-muro-verde.webp';
+import imgDesmalezadoPatioHierbaCortada from '@/assets/images/desmalezado/desmalezado-patio-hierba-cortada.webp';
+import imgDesmalezadoMalezasVereda from '@/assets/images/desmalezado/desmalezado-malezas-vereda.webp';
 
 import imgPaisajismoSenderoPiedra from '@/assets/images/paisajismo/paisajismo-sendero-piedra.webp';
-import imgPaisajismoTierraRiego from '@/assets/images/paisajismo/paisajismo-tierra-riego.webp';
-import imgPaisajismoCaminosGrava from '@/assets/images/paisajismo/paisajismo-caminos-grava-instalacion.webp';
 import imgPaisajismoSenderoGravaTerminado from '@/assets/images/paisajismo/paisajismo-sendero-grava-terminado.webp';
 import imgPaisajismoSueloArbustos from '@/assets/images/paisajismo/paisajismo-suelo-preparado-arbustos.webp';
+import imgPaisajismoResultadoCesped from '@/assets/images/paisajismo/resultado-instalacion-cesped.jpeg';
+import imgPaisajismoPreparacionTerreno from '@/assets/images/paisajismo/preparacion-terreno-suelo-preparado.jpeg';
+import imgPaisajismoCespedVivienda from '@/assets/images/paisajismo/instalacion-cesped-rollos-vivienda.jpeg';
+import imgPaisajismoCespedPatio from '@/assets/images/paisajismo/instalacion-cesped-rollos-patio.jpeg';
 
 import imgPodaPalmeraSeguridad from '@/assets/images/podas/poda-palmera-seguridad.webp';
 import imgPodaPalmeraCuerda from '@/assets/images/podas/poda-palmera-altura-cuerda.webp';
+import imgPodaPalmeraArbolista from '@/assets/images/podas/poda-palmera-arbolista-altura.jpeg';
 import imgPodaSetoEscalera from '@/assets/images/podas/poda-seto-alto-escalera.webp';
 import imgPodaSetoPoste from '@/assets/images/podas/poda-seto-alto-poste.webp';
 import imgPodaArbolAltura from '@/assets/images/podas/poda-arbol-altura.webp';
+import imgPosterPodaPalmeraAltura from '@/assets/images/podas/poda-palmera-altura-poster.webp';
+import videoPodaRamasMotosierra from '@/assets/videos/tala-de-arboles/poda-ramas-motosierra.mp4';
+import videoPodaPalmeraAltura from '@/assets/videos/podas/poda-palmera-altura.mp4';
+import videoPodaEucalipto from '@/assets/videos/podas/poda-eucalipto-pov.mp4';
 
 import imgTalaPalmeraSierra from '@/assets/images/tala-de-arboles/tala-palmera-sierra.webp';
+import imgTalaTroncoPoster from '@/assets/images/tala-de-arboles/video-poda-tronco-ladera-poster.webp';
+import videoTalaPalmera from '@/assets/videos/tala-de-arboles/poda-palmera.mp4';
+import videoTalaTronco from '@/assets/videos/tala-de-arboles/poda-tronco-ladera.mp4';
 import { SITE } from '@/data/site';
+
+export const MANTENCION_IMAGES: ImageMetadata[] = [
+  imgCortesCespedPiscina,
+  imgAreaVerdeLineasCorte,
+  imgCanteraLimpia,
+  imgCanteraEstrelicias,
+  imgLogoArboles,
+  imgJardinPiscinaMontanas,
+  imgJardinCespedPerros,
+];
 
 export type ServicePhoto = {
   src: ImageMetadata;
   alt: string;
+};
+
+export type ServiceVideo = {
+  src: string;
+  poster?: ImageMetadata;
+  orientation?: 'portrait' | 'landscape';
+  title: string;
+  description: string;
 };
 
 export type Service = {
@@ -39,6 +68,8 @@ export type Service = {
   image: ImageMetadata;
   imageAlt: string;
   gallery: ServicePhoto[];
+  videos?: ServiceVideo[];
+  includeImageInGallery?: boolean;
   includes: string[];
   mainService?: boolean;
   status: 'active';
@@ -53,8 +84,9 @@ export const SERVICES: Service[] = [
     shortDescription: `Corte de césped, orillado, fertilización, control de malezas y cuidado de plantas en jardines y áreas verdes de ${SITE.coverage}.`,
     description: `Realizamos la mantención integral de jardines y áreas verdes en ${SITE.coverage}. Nuestro proceso comienza con una evaluación previa, ya sea en terreno o mediante fotografías enviadas por WhatsApp, para entender las necesidades del espacio. Luego coordinamos la fecha y llevamos el equipamiento adecuado: cortadoras, bordeadoras, fertilizantes y herramientas para control de malezas. Ejecutamos el corte de césped, orillado, fertilización y reposición de plantas con cuidado de no dañar especies existentes. Al finalizar, realizamos una limpieza completa del área y retiramos todos los residuos vegetales, dejando el jardín listo para disfrutar.`,
     icon: 'sprout',
-    image: imgAreaVerdeLineasCorte,
-    imageAlt: 'Área verde con líneas de corte recientes junto a un muro',
+    image: imgCortesCespedPiscina,
+    imageAlt: 'Césped cortado en franjas junto a la pileta',
+    includeImageInGallery: false,
     gallery: [
       {
         src: imgAreaVerdeLineasCorte,
@@ -65,16 +97,20 @@ export const SERVICES: Service[] = [
         alt: 'Cantera limpia con clivias y pasto recortado',
       },
       {
-        src: imgCortesCespedPiscina,
-        alt: 'Césped cortado en franjas junto a la pileta',
-      },
-      {
         src: imgCanteraEstrelicias,
         alt: 'Cantera de estrelicias con tierra nueva tras la limpieza',
       },
       {
-        src: imgPatioCitricoArbustos,
-        alt: 'Patio con césped cortado, arbustos y árbol cítrico',
+        src: imgLogoArboles,
+        alt: 'Marca de Lignum sobre fondo con árboles',
+      },
+      {
+        src: imgJardinPiscinaMontanas,
+        alt: 'Jardín residencial con piscina y vista a las montañas',
+      },
+      {
+        src: imgJardinCespedPerros,
+        alt: 'Jardín con césped cortado y perros',
       },
     ],
     includes: [
@@ -109,11 +145,8 @@ export const SERVICES: Service[] = [
     icon: 'trees',
     image: imgDesmalezadoPersonaPatio,
     imageAlt: 'Desmalezado de patio con hierba alta y herramientas',
+    includeImageInGallery: false,
     gallery: [
-      {
-        src: imgDesmalezadoPersonaPatio,
-        alt: 'Desmalezado de patio con hierba alta y herramientas',
-      },
       {
         src: imgDesmalezadoMuroVerde,
         alt: 'Maleza alta retirada junto a un muro verde',
@@ -125,10 +158,6 @@ export const SERVICES: Service[] = [
       {
         src: imgDesmalezadoMalezasVereda,
         alt: 'Maleza alta cortada junto a una reja',
-      },
-      {
-        src: imgDesmalezadoTerrenoObra,
-        alt: 'Terreno con pala y bolsa de sustrato listo para obra',
       },
     ],
     includes: [
@@ -162,26 +191,31 @@ export const SERVICES: Service[] = [
     icon: 'pencil-ruler',
     image: imgPaisajismoSenderoPiedra,
     imageAlt: 'Sendero de piedra entre arbustos y gramíneas',
+    includeImageInGallery: false,
     gallery: [
       {
-        src: imgPaisajismoSenderoPiedra,
-        alt: 'Sendero de piedra entre arbustos y gramíneas',
-      },
-      {
-        src: imgPaisajismoTierraRiego,
-        alt: 'Tierra preparada con sistema de riego en el jardín',
-      },
-      {
-        src: imgPaisajismoCaminosGrava,
-        alt: 'Caminos de gravilla y canteros de tierra preparados',
+        src: imgPaisajismoResultadoCesped,
+        alt: 'Resultado de la instalación de césped en rollos',
       },
       {
         src: imgPaisajismoSenderoGravaTerminado,
         alt: 'Sendero de grava terminado entre canteros',
       },
       {
+        src: imgPaisajismoPreparacionTerreno,
+        alt: 'Preparación y nivelación del terreno para paisajismo',
+      },
+      {
         src: imgPaisajismoSueloArbustos,
         alt: 'Suelo preparado con arbustos listos para plantar',
+      },
+      {
+        src: imgPaisajismoCespedVivienda,
+        alt: 'Instalación de césped en rollos junto a una vivienda',
+      },
+      {
+        src: imgPaisajismoCespedPatio,
+        alt: 'Instalación de césped en rollos en un patio',
       },
     ],
     includes: [
@@ -215,14 +249,15 @@ export const SERVICES: Service[] = [
     icon: 'scissors',
     image: imgPodaPalmeraSeguridad,
     imageAlt: 'Arborista con equipo de seguridad podando una palmera',
+    includeImageInGallery: false,
     gallery: [
-      {
-        src: imgPodaPalmeraSeguridad,
-        alt: 'Arborista con equipo de seguridad podando una palmera',
-      },
       {
         src: imgPodaPalmeraCuerda,
         alt: 'Podador en altura podando una palmera con cuerdas de seguridad',
+      },
+      {
+        src: imgPodaPalmeraArbolista,
+        alt: 'Arborista trabajando en la altura de una palmera',
       },
       {
         src: imgPodaSetoEscalera,
@@ -235,6 +270,34 @@ export const SERVICES: Service[] = [
       {
         src: imgPodaArbolAltura,
         alt: 'Poda de árbol en altura con equipo de seguridad',
+      },
+      {
+        src: imgPosterPodaPalmeraAltura,
+        alt: 'Fotograma de poda de palmera en altura',
+      },
+    ],
+    videos: [
+      {
+        src: videoPodaRamasMotosierra,
+        poster: imgPodaArbolAltura,
+        orientation: 'portrait',
+        title: 'Poda de ramas con motosierra',
+        description: 'Trabajo de poda de ramas con motosierra.',
+      },
+      {
+        src: videoPodaEucalipto,
+        poster: imgPodaPalmeraCuerda,
+        orientation: 'portrait',
+        title: 'Poda de eucalipto',
+        description: 'Poda de eucalipto en primera persona.',
+      },
+      {
+        src: videoPodaPalmeraAltura,
+        poster: imgPosterPodaPalmeraAltura,
+        orientation: 'portrait',
+        title: 'Poda de palmera en altura',
+        description:
+          'Arborista trabajando en la copa de una palmera alta con equipo de seguridad y cuerdas.',
       },
     ],
     includes: [
@@ -268,10 +331,27 @@ export const SERVICES: Service[] = [
     icon: 'leaf',
     image: imgTalaPalmeraSierra,
     imageAlt: 'Trabajador talando una palmera en una ladera con motosierra',
+    includeImageInGallery: false,
     gallery: [
       {
-        src: imgTalaPalmeraSierra,
-        alt: 'Trabajador talando una palmera en una ladera con motosierra',
+        src: imgTalaTroncoPoster,
+        alt: 'Corte de tronco de palmera en una ladera',
+      },
+    ],
+    videos: [
+      {
+        src: videoTalaPalmera,
+        poster: imgTalaPalmeraSierra,
+        orientation: 'landscape',
+        title: 'Tala de palmera',
+        description: 'Corte de palmera con motosierra.',
+      },
+      {
+        src: videoTalaTronco,
+        poster: imgTalaTroncoPoster,
+        orientation: 'landscape',
+        title: 'Corte de tronco en pendiente',
+        description: 'Corte con motosierra de un tronco de palmera derribado en una ladera.',
       },
     ],
     includes: [

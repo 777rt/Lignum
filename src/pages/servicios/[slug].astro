@@ -4,6 +4,7 @@ import { Check } from '@lucide/astro';
 import MainLayout from '@/layouts/MainLayout.astro';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
+import VideoGallery from '@/components/gallery/VideoGallery.astro';
 import { SERVICES, type Service } from '@/data/services';
 import { SITE } from '@/data/site';
 import { buildBreadcrumbSchema, buildOrganizationSchema, buildServiceSchema } from '@/utils/seo';
@@ -29,7 +30,10 @@ const schema = [
     { name: service.name, path: `/servicios/${service.slug}` },
   ]),
 ];
-const fotos = [{ src: service.image, alt: service.imageAlt }, ...service.gallery];
+const fotos =
+  service.includeImageInGallery === false
+    ? service.gallery
+    : [{ src: service.image, alt: service.imageAlt }, ...service.gallery];
 ---
 
 <MainLayout
@@ -154,6 +158,17 @@ const fotos = [{ src: service.image, alt: service.imageAlt }, ...service.gallery
       </div>
     </Container>
   </section>
+
+  {service.videos && service.videos.length > 0 && (
+    <section class="bg-surface py-12 md:py-16">
+      <Container>
+        <h2 class="text-2xl font-semibold tracking-[-0.01em] md:text-3xl">Videos del servicio</h2>
+        <div class="mt-8">
+          <VideoGallery items={service.videos} columns={service.videos.length > 2 ? 3 : 2} />
+        </div>
+      </Container>
+    </section>
+  )}
 
   {service.relatedSlugs && service.relatedSlugs.length > 0 && (
     <section class="bg-surface py-12 md:py-16">
