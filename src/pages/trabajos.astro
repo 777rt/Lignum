@@ -3,17 +3,17 @@ import imgInstalacion from '@/assets/images/paisajismo/instalacion-cesped-rollos
 import imgRollos from '@/assets/images/paisajismo/instalacion-cesped-rollos-vivienda.jpeg';
 import imgAreaVerde from '@/assets/images/mantencion-de-areas-verdes-y-jardines/mantencion-area-verde-lineas-corte.jpeg';
 import imgJardineria from '@/assets/images/mantencion-de-areas-verdes-y-jardines/jardineria-limpieza-cantera-estrelicias.jpeg';
-import imgJardin from '@/assets/images/mantencion-de-areas-verdes-y-jardines/jardin-cesped-cortado-perros.jpeg';
-import imgResultado from '@/assets/images/paisajismo/resultado-instalacion-cesped.jpeg';
+import imgDesmalezadoPatio from '@/assets/images/desmalezado/desmalezado-persona-patio-hierba-alta.webp';
+import imgPaisajismoSendero from '@/assets/images/paisajismo/paisajismo-sendero-piedra.webp';
 import posterPalmera from '@/assets/images/podas/poda-palmera-seguridad.webp';
-import posterTronco from '@/assets/images/tala-de-arboles/video-poda-tronco-ladera-poster.webp';
 import posterEucalipto from '@/assets/images/podas/poda-arbol-altura.webp';
 import posterPalmeraAltura from '@/assets/images/podas/poda-palmera-altura-poster.webp';
 import videoPalmera from '@/assets/videos/tala-de-arboles/poda-palmera.mp4';
-import videoTronco from '@/assets/videos/tala-de-arboles/poda-tronco-ladera.mp4';
 import videoEucalipto from '@/assets/videos/podas/poda-eucalipto-pov.mp4';
 import videoPalmeraAltura from '@/assets/videos/podas/poda-palmera-altura.mp4';
 import videoRiego from '@/assets/videos/paisajismo/riego-tuberias.mp4';
+import videoVereda from '@/assets/videos/podas/vereda-cortacesped-perro.mp4';
+import videoRamas from '@/assets/videos/podas/poda-ramas-motosierra.mp4';
 import MainLayout from '@/layouts/MainLayout.astro';
 import Gallery, { type GalleryItem } from '@/components/gallery/Gallery.astro';
 import VideoGallery, { type VideoGalleryItem } from '@/components/gallery/VideoGallery.astro';
@@ -52,12 +52,12 @@ const trabajos: GalleryItem[] = [
     alt: 'Cantera de estrelichias con tierra nueva y soplador de hojas tras la limpieza del jardín',
   },
   {
-    src: imgJardin,
-    alt: 'Jardín residencial con césped recién cortado y perros sobre el pasto',
+    src: imgDesmalezadoPatio,
+    alt: 'Desmalezado de patio con hierba alta y herramientas',
   },
   {
-    src: imgResultado,
-    alt: 'Césped recién instalado junto a un muro blanco y un cerco metálico',
+    src: imgPaisajismoSendero,
+    alt: 'Sendero de piedra entre arbustos y gramíneas',
   },
 ];
 
@@ -85,19 +85,27 @@ const videos: VideoGalleryItem[] = [
   {
     src: videoPalmera,
     poster: posterPalmera,
-    title: 'Tala de palmera',
-    description: 'Corte con motosierra sobre el tronco de una palmera.',
+    title: 'Poda de palmera',
+    description:
+      'Vista en primera persona del podador: corte con motosierra sobre el tronco de una palmera, en lo alto.',
   },
   {
     src: videoRiego,
+    poster: posterPalmeraAltura,
     title: 'Instalación de riego',
     description: 'Tendido de tuberías azules de riego sobre terreno preparado para jardín.',
   },
   {
-    src: videoTronco,
-    poster: posterTronco,
-    title: 'Corte de tronco en pendiente',
-    description: 'Corte con motosierra de un tronco de palmera derribado en una ladera.',
+    src: videoVereda,
+    poster: posterPalmera,
+    title: 'Vereda cortada con perros',
+    description: 'Jardín residencial con perros sobre el pasto tras el corte de césped.',
+  },
+  {
+    src: videoRamas,
+    poster: posterPalmera,
+    title: 'Poda de ramas con motosierra',
+    description: 'Trabajo de poda de ramas grandes en terreno.',
   },
 ];
 ---
