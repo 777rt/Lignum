@@ -1,22 +1,5 @@
 ---
-import imgInstalacion from '@/assets/images/paisajismo/instalacion-cesped-rollos-patio.jpeg';
-import imgRollos from '@/assets/images/paisajismo/instalacion-cesped-rollos-vivienda.jpeg';
-import imgAreaVerde from '@/assets/images/mantencion-de-areas-verdes-y-jardines/mantencion-area-verde-lineas-corte.jpeg';
-import imgJardineria from '@/assets/images/mantencion-de-areas-verdes-y-jardines/jardineria-limpieza-cantera-estrelicias.jpeg';
-import imgDesmalezadoPatio from '@/assets/images/desmalezado/desmalezado-persona-patio-hierba-alta.webp';
-import imgPaisajismoSendero from '@/assets/images/paisajismo/paisajismo-sendero-piedra.webp';
-import posterPalmera from '@/assets/images/podas/poda-palmera-seguridad.webp';
-import posterEucalipto from '@/assets/images/podas/poda-arbol-altura.webp';
-import posterPalmeraAltura from '@/assets/images/podas/poda-palmera-altura-poster.webp';
-import videoPalmera from '@/assets/videos/tala-de-arboles/poda-palmera.mp4';
-import videoEucalipto from '@/assets/videos/podas/poda-eucalipto-pov.mp4';
-import videoPalmeraAltura from '@/assets/videos/podas/poda-palmera-altura.mp4';
-import videoRiego from '@/assets/videos/paisajismo/riego-tuberias.mp4';
-import videoVereda from '@/assets/videos/podas/vereda-cortacesped-perro.mp4';
-import videoRamas from '@/assets/videos/podas/poda-ramas-motosierra.mp4';
 import MainLayout from '@/layouts/MainLayout.astro';
-import Gallery, { type GalleryItem } from '@/components/gallery/Gallery.astro';
-import VideoGallery, { type VideoGalleryItem } from '@/components/gallery/VideoGallery.astro';
 import FinalCTA from '@/components/home/FinalCTA.astro';
 import Container from '@/components/ui/Container.astro';
 import { buildBreadcrumbSchema } from '@/utils/seo';
@@ -33,86 +16,13 @@ const schema = [
  * tipo de trabajo, sin repetir imágenes usadas en otras secciones. La galería
  * alterna los patrones 16/10 → 3/4 → 21/9 del componente Gallery.
  */
-const trabajos: GalleryItem[] = [
-  {
-    src: imgInstalacion,
-    alt: 'Instalación de rollos de césped sobre el terreno preparado junto al patio',
-    priority: true,
-  },
-  {
-    src: imgRollos,
-    alt: 'Trabajador acomodando rollos de césped junto a la vivienda',
-  },
-  {
-    src: imgAreaVerde,
-    alt: 'Área verde recién cortada con líneas de corte, arbustos y un árbol junto a un muro',
-  },
-  {
-    src: imgJardineria,
-    alt: 'Cantera de estrelichias con tierra nueva y soplador de hojas tras la limpieza del jardín',
-  },
-  {
-    src: imgDesmalezadoPatio,
-    alt: 'Desmalezado de patio con hierba alta y herramientas',
-  },
-  {
-    src: imgPaisajismoSendero,
-    alt: 'Sendero de piedra entre arbustos y gramíneas',
-  },
-];
 
-/**
- * Selección editorial de video: 2 piezas con trabajo real en ejecución y
- * composición estable. Las copias en /src/assets/videos/podas y /src/assets/videos/tala-de-arboles están generadas sin
- * pista de audio (imposible reproducir sonido); el componente los muestra en
- * loop silenciado y arranca/pausa según visibilidad (IntersectionObserver),
- * con póster solo como respaldo de carga.
- */
-const videos: VideoGalleryItem[] = [
-  {
-    src: videoPalmeraAltura,
-    poster: posterPalmeraAltura,
-    title: 'Poda de palmera en altura',
-    description:
-      'Arborista trabajando en la copa de una palmera alta con equipo de seguridad y cuerdas.',
-  },
-  {
-    src: videoEucalipto,
-    poster: posterEucalipto,
-    title: 'Poda de eucalipto',
-    description: 'Vista en primera persona durante la poda de ramas de eucalipto con motosierra.',
-  },
-  {
-    src: videoPalmera,
-    poster: posterPalmera,
-    title: 'Poda de palmera',
-    description:
-      'Vista en primera persona del podador: corte con motosierra sobre el tronco de una palmera, en lo alto.',
-  },
-  {
-    src: videoRiego,
-    poster: posterPalmeraAltura,
-    title: 'Instalación de riego',
-    description: 'Tendido de tuberías azules de riego sobre terreno preparado para jardín.',
-  },
-  {
-    src: videoVereda,
-    poster: posterPalmera,
-    title: 'Vereda cortada con perros',
-    description: 'Jardín residencial con perros sobre el pasto tras el corte de césped.',
-  },
-  {
-    src: videoRamas,
-    poster: posterPalmera,
-    title: 'Poda de ramas con motosierra',
-    description: 'Trabajo de poda de ramas grandes en terreno.',
-  },
-];
+/***/
 ---
 
 <MainLayout
   title="Trabajos"
-  description="Galería de trabajos de jardinería en Santiago: fotografías y videos reales de mantención, instalación de césped, jardinería y podas."
+  description="Galería de trabajos de jardinería en Santiago: fotografías reales de mantención, instalación de césped, jardinería y podas."
   schema={schema}
 >
   <section class="bg-background pt-14 md:pt-20">
@@ -123,31 +33,15 @@ const videos: VideoGalleryItem[] = [
             Trabajos realizados
           </h1>
           <p class="mt-5 max-w-[58ch] text-lg text-stone-700">
-            Fotografías y videos de trabajos de mantención, instalación de césped y podas realizados
-            en la Región Metropolitana y sus alrededores.
+            Fotografías de trabajos de mantención, instalación de césped y podas realizados en la
+            Región Metropolitana y sus alrededores.
           </p>
         </div>
         <div class="lg:col-span-4 lg:col-start-9 lg:text-right">
           <p class="eyebrow">Galería</p>
           <p class="mt-2 text-sm text-stone-600">
-            Material de trabajos reales: imágenes y videos de ejecución.
+            Material de trabajos reales: imágenes de ejecución.
           </p>
-        </div>
-      </div>
-    </Container>
-  </section>
-
-  <section class="bg-background py-12 md:py-16">
-    <Container>
-      <div class="space-y-14 md:space-y-20">
-        <div>
-          <h2 class="mb-6 font-display text-xl font-semibold md:text-2xl">Fotografías</h2>
-          <Gallery items={trabajos} />
-        </div>
-
-        <div>
-          <h2 class="mb-6 font-display text-xl font-semibold md:text-2xl">Videos</h2>
-          <VideoGallery items={videos} />
         </div>
       </div>
     </Container>
