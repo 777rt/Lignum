@@ -2,7 +2,22 @@
 import MainLayout from '@/layouts/MainLayout.astro';
 import FinalCTA from '@/components/home/FinalCTA.astro';
 import Container from '@/components/ui/Container.astro';
+import Gallery, { type GalleryItem } from '@/components/gallery/Gallery.astro';
+import VideoGallery from '@/components/gallery/VideoGallery.astro';
+import { SERVICES } from '@/data/services';
 import { buildBreadcrumbSchema } from '@/utils/seo';
+
+import imgMantencionLineas from '@/assets/images/mantencion-de-areas-verdes-y-jardines/mantencion-area-verde-lineas-corte.jpeg';
+import imgMantencionPerros from '@/assets/images/mantencion-de-areas-verdes-y-jardines/jardin-cesped-cortado-perros.jpeg';
+import imgDesmalezadoMuro from '@/assets/images/desmalezado/desmalezado-malezas-altas-muro-verde.webp';
+import imgDesmalezadoPatio from '@/assets/images/desmalezado/desmalezado-patio-hierba-cortada.webp';
+import imgPaisajismoSendero from '@/assets/images/paisajismo/paisajismo-sendero-piedra.webp';
+import imgPaisajismoGrava from '@/assets/images/paisajismo/paisajismo-sendero-grava-terminado.webp';
+import imgPaisajismoCesped from '@/assets/images/paisajismo/resultado-instalacion-cesped.jpeg';
+import imgPodaPalmera from '@/assets/images/podas/poda-palmera-seguridad.webp';
+import imgPodaSeto from '@/assets/images/podas/poda-seto-alto-escalera.webp';
+import imgTalaPalmera from '@/assets/images/tala-de-arboles/tala-palmera-sierra.webp';
+import imgTalaTronco from '@/assets/images/tala-de-arboles/video-poda-tronco-ladera-poster.webp';
 
 const schema = [
   buildBreadcrumbSchema([
@@ -11,16 +26,82 @@ const schema = [
   ]),
 ];
 
-/**
- * Galería editorial de fotografías propias: una sola toma por proyecto y tipo
- * de trabajo, sin repetir imágenes usadas en otras secciones. La galería alterna
- * los patrones 16/10 → 3/4 → 21/9 del componente Gallery.
- */
+// Fotografías propias: cada leyenda describe solo lo que muestra la imagen.
+const fotografias: GalleryItem[] = [
+  {
+    src: imgMantencionLineas,
+    alt: 'Área verde con líneas de corte recientes junto a un muro',
+    caption: 'Área verde con corte reciente',
+    category: 'Mantención',
+  },
+  {
+    src: imgDesmalezadoMuro,
+    alt: 'Maleza alta retirada junto a un muro verde',
+    caption: 'Limpieza de maleza junto a un muro',
+    category: 'Desmalezado',
+  },
+  {
+    src: imgPaisajismoCesped,
+    alt: 'Resultado de la instalación de césped en rollos',
+    caption: 'Césped instalado en rollos',
+    category: 'Paisajismo',
+  },
+  {
+    src: imgMantencionPerros,
+    alt: 'Jardín con césped cortado y perros',
+    caption: 'Jardín con césped cortado',
+    category: 'Mantención',
+  },
+  {
+    src: imgPodaPalmera,
+    alt: 'Arborista con equipo de seguridad podando una palmera',
+    caption: 'Poda de palmera con equipo de seguridad',
+    category: 'Podas',
+  },
+  {
+    src: imgTalaPalmera,
+    alt: 'Trabajador talando una palmera en una ladera con motosierra',
+    caption: 'Tala de palmera en ladera',
+    category: 'Tala de árboles',
+  },
+  {
+    src: imgDesmalezadoPatio,
+    alt: 'Patio con hierba recién cortada y herramientas de desmalezado',
+    caption: 'Patio desmalezado y limpio',
+    category: 'Desmalezado',
+  },
+  {
+    src: imgPodaSeto,
+    alt: 'Jardinero podando un seto alto desde una escalera',
+    caption: 'Poda de seto alto desde escalera',
+    category: 'Podas',
+  },
+  {
+    src: imgPaisajismoSendero,
+    alt: 'Sendero de piedra entre arbustos y gramíneas',
+    caption: 'Sendero de piedra terminado',
+    category: 'Paisajismo',
+  },
+  {
+    src: imgPaisajismoGrava,
+    alt: 'Sendero de grava terminado entre canteros',
+    caption: 'Sendero de grava entre canteros',
+    category: 'Paisajismo',
+  },
+  {
+    src: imgTalaTronco,
+    alt: 'Corte de tronco de palmera en una ladera',
+    caption: 'Corte de tronco en pendiente',
+    category: 'Tala de árboles',
+  },
+];
+
+const videos = SERVICES.flatMap((servicio) => servicio.videos ?? []);
 ---
 
 <MainLayout
-  title="Trabajos"
-  description="Galería de trabajos de jardinería en Santiago: fotografías reales de mantención, instalación de césped, jardinería y podas."
+  title="Trabajos realizados"
+  description="Fotografías y videos de trabajos de jardinería en Santiago: mantención, desmalezado, paisajismo, podas y tala de árboles."
   schema={schema}
 >
   <section class="bg-background pt-14 md:pt-20">
@@ -31,17 +112,35 @@ const schema = [
             Trabajos realizados
           </h1>
           <p class="mt-5 max-w-[58ch] text-lg text-stone-700">
-            Fotografías de trabajos de mantención, instalación de césped y podas realizados en la
-            Región Metropolitana y sus alrededores.
+            Fotografías y videos de mantención, desmalezado, paisajismo, podas y tala de árboles
+            realizados en la Región Metropolitana y sus alrededores.
           </p>
         </div>
         <div class="lg:col-span-4 lg:col-start-9 lg:text-right">
           <p class="eyebrow">Galería</p>
           <p class="mt-2 text-sm text-stone-600">
-            Material de trabajos reales: imágenes de ejecución.
+            Material de trabajos reales: imágenes y videos de ejecución.
           </p>
         </div>
       </div>
+    </Container>
+  </section>
+
+  <section class="bg-surface py-12 md:py-16" aria-labelledby="titulo-fotografias">
+    <Container>
+      <h2 id="titulo-fotografias" class="sr-only">
+        Fotografías de trabajos realizados
+      </h2>
+      <Gallery items={fotografias} />
+    </Container>
+  </section>
+
+  <section class="bg-background py-12 md:py-16" aria-labelledby="titulo-videos">
+    <Container>
+      <h2 id="titulo-videos" class="sr-only">
+        Videos de trabajos realizados
+      </h2>
+      <VideoGallery items={videos} columns={3} />
     </Container>
   </section>
 

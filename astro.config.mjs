@@ -1,14 +1,26 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
+
+const SITE_URL = process.env.SITE_URL || 'https://www.tudominio.cl';
+
+function normalizeBase(value) {
+  if (!value || value === '/' || value === '') return '/';
+  return `/${value.replace(/^\/+|\/+$/g, '')}`;
+}
+
+const BASE_PATH = normalizeBase(process.env.BASE_PATH ?? '/Lignum');
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://www.tudominio.cl',
-  base: process.env.BASE_PATH || '/Lignum',
+  site: SITE_URL,
+  base: BASE_PATH,
   trailingSlash: 'always',
-  redirects: {
-    '/trabajos': '/Lignum/trabajos/',
-    '/Lignum/trabajos': '/Lignum/trabajos/',
-  },
+  integrations: [
+    sitemap({
+      filter: (page) => !page.replace(/^https?:\/\/[^/]+/, '').includes('/blog'),
+    }),
+  ],
   vite: {
-    plugins: [],
+    plugins: [tailwindcss()],
   },
 });
