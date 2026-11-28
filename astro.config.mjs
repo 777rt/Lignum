@@ -1,11 +1,14 @@
 import { defineConfig } from 'astro/config';
-import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://lignum.cl',
-  base: process.env.BASE_PATH || '/',
+  site: process.env.SITE_URL || 'https://www.tudominio.cl',
+  base: process.env.BASE_PATH || '/Lignum',
   trailingSlash: 'always',
+  redirects: {
+    '/trabajos': '/Lignum/trabajos/',
+    '/Lignum/trabajos': '/Lignum/trabajos/',
+  },
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [],
   },
 });
