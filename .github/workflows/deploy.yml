@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Build for Cloudflare Pages
 
 on:
   push:
@@ -7,21 +7,19 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: cloudflare-build
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # Dominio público (GitHub Pages) usado para canonicals, Open Graph y sitemap.
-      SITE_URL: https://777rt.github.io
-      # Ruta base del sitio dentro del dominio (nombre del repositorio).
-      BASE_PATH: /Lignum
+      # Dominio definitivo de producción usado para canonicals, OG y sitemap.
+      SITE_URL: https://lignumltda.cl
+      # Cloudflare Pages sirve el sitio desde la raíz del dominio.
+      BASE_PATH: /
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -47,21 +45,8 @@ jobs:
       - name: Build with Astro
         run: npm run build
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
         with:
+          name: dist
           path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4

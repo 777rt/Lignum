@@ -15,7 +15,7 @@ Mantener el sitio estático de Lignum libre de enlaces rotos, placeholders de co
 | Teléfono, WhatsApp, email, Instagram, cobertura y horario | `src/data/site.ts`      |
 | Enlaces y mensajes de WhatsApp                            | `src/utils/whatsapp.ts` |
 | Catálogo, fotos y galerías                                | `src/data/services.ts`  |
-| Base path y sitemap                                       | `astro.config.ts`       |
+| Base path y sitemap                                       | `astro.config.mjs`      |
 | Canonical, OG y JSON-LD                                   | `src/utils/seo.ts`      |
 | Estilo visual aprobado                                    | `DESIGN.md`             |
 | Estado general                                            | `PROJECT_STATUS.md`     |
@@ -65,12 +65,12 @@ La plantilla residual `tests/example.spec.ts` fue eliminada y se quitó su `test
 
 ## Etapa 3: CI
 
-| Workflow               | Archivo                            | Función                                                                                                                                                      |
-| ---------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Playwright Tests       | `.github/workflows/playwright.yml` | Instala dependencias, instala los tres navegadores, compila y ejecuta `npm test` en push y PR a `main` o `master`. Sube `playwright-report/` como artefacto. |
-| Deploy to GitHub Pages | `.github/workflows/deploy.yml`     | Compila con `SITE_URL=https://777rt.github.io` y `BASE_PATH=/Lignum`, luego publica `dist/`.                                                                 |
+| Workflow                   | Archivo                            | Función                                                                                                                                                      |
+| -------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Playwright Tests           | `.github/workflows/playwright.yml` | Instala dependencias, instala los tres navegadores, compila y ejecuta `npm test` en push y PR a `main` o `master`. Sube `playwright-report/` como artefacto. |
+| Build for Cloudflare Pages | `.github/workflows/deploy.yml`     | Compila con `SITE_URL=https://lignumltda.cl` y `BASE_PATH=/` y sube `dist/` como artifact.                                                                   |
 
-El deploy sigue siendo provisional hasta comprar el dominio `.cl` y decidir si `base` será `'/'` o `'/Lignum'`. Cuando eso ocurra, actualizar `src/data/site.ts`, `astro.config.ts` y `.github/workflows/deploy.yml` en conjunto.
+El deploy sigue siendo provisional hasta comprar el dominio `.cl` y decidir si `base` será `'/'` o `'/Lignum'`. Cuando eso ocurra, actualizar `src/data/site.ts`, `astro.config.mjs` y `.github/workflows/deploy.yml` en conjunto.
 
 ## Etapa 4: checklist antes de publicar
 

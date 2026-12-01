@@ -1,9 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const BASE_PATH = '/Lignum';
+const BASE_PATH = process.env.BASE_PATH ?? '/';
 const PREVIEW_PORT = 4331;
 const PREVIEW_HOST = '127.0.0.1';
-const baseURL = `http://${PREVIEW_HOST}:${PREVIEW_PORT}${BASE_PATH}`;
+const normalizedBase = BASE_PATH === '/' ? '' : `/${BASE_PATH.replace(/^\/+|\/+$/g, '')}`;
+const baseURL = `http://${PREVIEW_HOST}:${PREVIEW_PORT}${normalizedBase}`;
 
 export default defineConfig({
   testDir: './tests',

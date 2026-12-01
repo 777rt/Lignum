@@ -15,7 +15,7 @@
 | Rutas              | 12 rutas HTML más `src/pages/robots.txt.ts`                                                  |
 | Fichas de servicio | 5 rutas dinámicas en `/servicios/[slug]` con fotos propias y galerías                        |
 | Conversión         | Formulario a WhatsApp, WhatsApp flotante, CTA en Navbar, Footer, FinalCTA, contacto y fichas |
-| Dominio            | `https://www.tudominio.cl`, provisional hasta comprar el `.cl`                               |
+| Dominio            | `https://lignumltda.cl` (producci?n)                                                         |
 | Base path          | `/Lignum`, provisional hasta decidir publicación en raíz o subcarpeta                        |
 | Hero               | Diseño y capas de ondas aprobados, no modificar                                              |
 | Repositorio        | Git local, con CI de Playwright y workflow de deploy a GitHub Pages                          |
@@ -62,7 +62,7 @@ npm run build
 npm test -- --reporter=line
 ```
 
-Con `BASE_PATH=/Lignum`, el servidor local responde en `http://localhost:4321/Lignum/`.
+Con `BASE_PATH=/`, el servidor local responde en `http://localhost:4321/`.
 
 ---
 
@@ -161,7 +161,7 @@ Las fichas usan `getStaticPaths()`, foto principal prioritaria, galería diferid
 ## 7. SEO
 
 - Canonical, OG y Twitter derivados de `buildCanonicalURL()`.
-- `og:image` apunta a `/Lignum/og-image.jpg`.
+- `og:image` apunta a `/og-image.jpg` en producci?n con `BASE_PATH=/`.
 - JSON-LD usa `buildCanonicalURL('/')` y `buildAssetURL()` para `logo` e `image`, por lo que respeta el base path.
 - Se omite `addressLocality` porque no hay dirección física confirmada. Se declaran `addressRegion: Región Metropolitana`, `addressCountry: CL` y `areaServed` desde `SITE.coverage`.
 - `robots.txt` se genera en `src/pages/robots.txt.ts`. No existe `public/robots.txt`.

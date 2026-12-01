@@ -4,8 +4,11 @@ import Button from '@/components/ui/Button.astro';
 import { SERVICES } from '@/data/services';
 import { SITE } from '@/data/site';
 import { withBase } from '@/utils/links';
+import { generateWhatsAppLink } from '@/utils/whatsapp';
 
 const zonas = [SITE.coverage];
+// Datos derivados de SITE para evitar desincronización en el fallback sin JS.
+const whatsappHref = generateWhatsAppLink();
 ---
 
 <form
@@ -143,15 +146,15 @@ const zonas = [SITE.coverage];
       Para solicitar tu cotización, escríbenos por{' '}
       <a
         class="underline underline-offset-4"
-        href="https://wa.me/56995820797"
+        href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
       >
-        WhatsApp al +56 9 9582 0797
+        WhatsApp al {SITE.phone}
       </a>{' '}
       o envíanos un correo a{' '}
-      <a class="underline underline-offset-4" href="mailto:lignum.ltda@gmail.com">
-        lignum.ltda@gmail.com
+      <a class="underline underline-offset-4" href={`mailto:${SITE.email}`}>
+        {SITE.email}
       </a>
       .
     </p>

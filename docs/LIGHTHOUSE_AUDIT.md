@@ -13,7 +13,7 @@
 | Herramienta       | Lighthouse **13.6.0** ejecutado v?a `npx --yes lighthouse@13.6.0`                                                     |
 | Navegador         | Chromium de Playwright: `C:\Users\Cristian Garrido\AppData\Local\ms-playwright\chromium-1255\chrome-win64\chrome.exe` |
 | Servidor          | `astro preview --host 127.0.0.1 --port 4331` servido desde `dist/` (build de producci?n)                              |
-| Base path         | `/Lignum/`                                                                                                            |
+| Base path         | `/`                                                                                                                   |
 | Modo de ejecuci?n | **Secuencial, 1 corrida a la vez** (sin paralelismo)                                                                  |
 | Categor?as        | `performance, accessibility, best-practices, seo`                                                                     |
 | Corridas          | 10 totales: 5 rutas ? 2 modos (mobile + desktop)                                                                      |
@@ -24,11 +24,11 @@
 
 Rutas auditadas:
 
-- Inicio (`/`) ? `http://127.0.0.1:4331/Lignum/`
-- Servicios (`/servicios`) ? `http://127.0.0.1:4331/Lignum/servicios`
-- Trabajos (`/trabajos`) ? `http://127.0.0.1:4331/Lignum/trabajos`
-- Nosotros (`/nosotros`) ? `http://127.0.0.1:4331/Lignum/nosotros`
-- Contacto (`/contacto`) ? `http://127.0.0.1:4331/Lignum/contacto`
+- Inicio (`/`) ? `http://127.0.0.1:4331/`
+- Servicios (`/servicios`) ? `http://127.0.0.1:4331/servicios`
+- Trabajos (`/trabajos`) ? `http://127.0.0.1:4331/trabajos`
+- Nosotros (`/nosotros`) ? `http://127.0.0.1:4331/nosotros`
+- Contacto (`/contacto`) ? `http://127.0.0.1:4331/contacto`
 
 > **Nota:** Las m?tricas son de **laboratorio local** (Lighthouse) y no representan datos de campo/CrUX. INP no se obtiene como m?trica de campo en esta corrida de laboratorio; Lighthouse report? `interaction-to-next-paint` como no aplicable (`n/a`) en los JSON.
 

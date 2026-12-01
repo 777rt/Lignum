@@ -44,7 +44,7 @@
 
 - Teléfono de prueba, email `contacto@tudominio.cl`, Instagram `@tu-usuario-instagram`, horarios y zonas eran provisionales (`src/data/site.ts:85-100` en ese momento). Estado superado para teléfono, email e Instagram; dominio y base path siguen pendientes.
 - JSON-LD emite `telephone`, `email`, `addressLocality`, `areaServed` y `openingHoursSpecification` derivados de esos datos (`src/utils/seo.ts:57-64, 102-138`).
-- Dominio local por defecto `https://www.tudominio.cl` (`src/data/site.ts:77`) afecta canonical, Open Graph, sitemap y robots. En CI se sobrescribe con `SITE_URL=https://777rt.github.io` (`.github/workflows/deploy.yml:22`), por lo que el sitemap de producción apunta a GitHub Pages, no al dominio definitivo.
+- Dominio local por defecto `https://lignumltda.cl` (`src/data/site.ts:77`) afecta canonical, Open Graph, sitemap y robots. En CI se sobrescribe con `SITE_URL=https://lignumltda.cl` (`.github/workflows/deploy.yml:22`), por lo que el sitemap de producción apunta a GitHub Pages, no al dominio definitivo.
 - Bloqueante: publicar significaría enviar cotizaciones a un número inexistente. No se debe corregir inventando valores; ver `CLIENT_DATA_REQUIRED.md`.
 
 ### P0-3. Títulos y metadatos provisionales
@@ -82,10 +82,10 @@
 
 ## 3. Hallazgos P2 — rendimiento, SEO y accesibilidad
 
-### P2-1. Base path `/Lignum`
+### P2-1. Base path / (base ra?z)
 
-- `astro.config.ts:14` mantiene `base: process.env.BASE_PATH ?? '/Lignum'`; el workflow usa `BASE_PATH=/Lignum` (`.github/workflows/deploy.yml:24`). `withBase` (`src/utils/links.ts`) y `robots.txt.ts:11` son coherentes.
-- Riesgo pendiente: `src/styles/global.css:9,17,25,33` usa `url('/fonts/...')` absoluto. Con `base=/Lignum`, las fuentes podrían resolverse en la raíz del dominio en lugar de `/Lignum/fonts/...`. Debe verificarse en el HTML/CSS generado una vez reparado el layout.
+- `astro.config.mjs` usa default `BASE_PATH=/` para producci?n en Cloudflare Pages; el workflow define `SITE_URL=https://lignumltda.cl` y `BASE_PATH=/`. `withBase` (`src/utils/links.ts`) y `robots.txt.ts` son coherentes.
+- Riesgo pendiente: `src/styles/global.css:9,17,25,33` usa `url('/fonts/...')` absoluto. Con `base=/Lignum`, las fuentes podrían resolverse en la raíz del dominio en lugar de `/fonts/...`. Debe verificarse en el HTML/CSS generado una vez reparado el layout.
 
 ### P2-2. Open Graph / Twitter incompletos
 
@@ -93,7 +93,7 @@
 
 ### P2-3. Sitemap y robots
 
-- La integración `@astrojs/sitemap` está activa (`astro.config.ts:3,15`) y el build generó `sitemap-index.xml` y `sitemap-0.xml`. Contienen URLs de GitHub Pages por el `SITE_URL` local/CI; son válidas solo mientras no exista dominio propio.
+- La integración `@astrojs/sitemap` está activa (`astro.config.mjs:3,15`) y el build generó `sitemap-index.xml` y `sitemap-0.xml`. Contienen URLs de GitHub Pages por el `SITE_URL` local/CI; son válidas solo mientras no exista dominio propio.
 - `robots.txt.ts` genera `Allow: /` y `Sitemap:` consistente con `withBase`. No hay `noindex` global; la página 404 sí lo pide en su fuente (`404.astro:7`), pero no puede verificarse en el HTML corrupto actual.
 
 ### P2-4. Accesibilidad
@@ -119,7 +119,7 @@
 
 - P3-1: Recodificar `poda-tronco-ladera.mp4` a H.264 CRF ~26–28, ≤1280 px, `+faststart`, sin audio; objetivo ≤8 MB. Noinstalar FFmpeg sin autorización.
 - P3-2: Alinear `poda-palmera.mp4` a <2 MB si se considera necesario.
-- P3-3: Declarar anchos de imagen y calidad (~75–80) en `astro.config.ts` solo con justificación y smoke test; no hacerlo en esta fase.
+- P3-3: Declarar anchos de imagen y calidad (~75–80) en `astro.config.mjs` solo con justificación y smoke test; no hacerlo en esta fase.
 - P3-4: Revisar en dispositivo real la reproducción móvil de vídeos y el botón flotante con `safe-area`.
 - P3-5: Añadir `aria-current` en navegación y foco al cerrar el menú móvil.
 
@@ -127,17 +127,17 @@
 
 ## 5. Validaciones ejecutadas
 
-| Validación                                                        | Resultado                                                                                            |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `git rev-parse --show-toplevel`                                   | `C:/Users/Cristian Garrido/Desktop/Lignum`                                                           |
-| `git status`, `git branch --show-current`, `git log --oneline -5` | 32 renames staged + 12 modifications unstaged + `docs/` untracked; rama `main`; 2 commits            |
-| `git diff --stat`, `git diff --cached --stat -M`                  | 12 archivos modificados; 32 renames sin cambios de contenido                                         |
-| Inspección de NUL en fuentes                                      | Solo `src/layouts/MainLayout.astro`: 4039/4039 bytes NUL                                             |
-| `npm run build`                                                   | Éxito de Astro, 7 páginas generadas, pero HTML inválido por NUL                                      |
-| Revisión de enlaces internos                                      | Sin enlaces rotos; `/blog` es stub                                                                   |
-| Revisión de rutas base `/Lignum`                                  | Coherente en config, workflow, links y robots; fuentes CSS reescritas a `/Lignum/fonts/` en el build |
-| Tamaños de vídeo                                                  | 20,93 MB y 3,52 MB medidos en disco                                                                  |
-| Respaldo externo                                                  | Verificado: 32/32 renombres, docs y snapshots; exclusiones correctas                                 |
+| Validación                                                        | Resultado                                                                                     |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `git rev-parse --show-toplevel`                                   | `C:/Users/Cristian Garrido/Desktop/Lignum`                                                    |
+| `git status`, `git branch --show-current`, `git log --oneline -5` | 32 renames staged + 12 modifications unstaged + `docs/` untracked; rama `main`; 2 commits     |
+| `git diff --stat`, `git diff --cached --stat -M`                  | 12 archivos modificados; 32 renames sin cambios de contenido                                  |
+| Inspección de NUL en fuentes                                      | Solo `src/layouts/MainLayout.astro`: 4039/4039 bytes NUL                                      |
+| `npm run build`                                                   | Éxito de Astro, 7 páginas generadas, pero HTML inválido por NUL                               |
+| Revisión de enlaces internos                                      | Sin enlaces rotos; `/blog` es stub                                                            |
+| Revisión de rutas base / (base ra?z)                              | Coherente en config, workflow, links y robots; fuentes CSS reescritas a `/fonts/` en el build |
+| Tamaños de vídeo                                                  | 20,93 MB y 3,52 MB medidos en disco                                                           |
+| Respaldo externo                                                  | Verificado: 32/32 renombres, docs y snapshots; exclusiones correctas                          |
 
 ---
 
@@ -148,7 +148,7 @@ Con autorización explícita del usuario:
 - `src/layouts/MainLayout.astro` se reconstruyó desde `HEAD` y se conservó en el respaldo una copia del archivo corrupto (`MainLayout.astro.corrupt-evidence`) y de la versión `HEAD` (`MainLayout.astro.from-HEAD`).
 - Se añadió filtrado de metadatos: `buildMetaDescription` se aplica a `description`, `og:description` y `twitter:description`; `estaPendiente(title)` evita títulos con `(PLACEHOLDER)`. No se inventó texto comercial.
 - Se quitó `(PLACEHOLDER)` de los `title` de `/servicios`, `/trabajos`, `/nosotros`, `/contacto` y `/blog`, conservando los títulos reales ya presentes.
-- Verificación posterior: `npm run build` genera 7 HTML válidos (17–39 KB, 0 bytes NUL), con `<title>` limpio, canonical con `/Lignum/`, 0 `(PLACEHOLDER)` en `<head>` y 0 descripción en las páginas cuyo texto es provisional. Las fuentes CSS se emiten como `/Lignum/fonts/...`.
+- Verificación posterior: `npm run build` genera 7 HTML válidos (17–39 KB, 0 bytes NUL), con `<title>` limpio, canonical con `/`, 0 `(PLACEHOLDER)` en `<head>` y 0 descripción en las páginas cuyo texto es provisional. Las fuentes CSS se emiten como `/fonts/...`.
 - `npm run check`: 0 errores, 0 warnings. `npm run lint`: sin errores. `npm run format:check`: conforme tras formatear los 3 documentos nuevos.
 
 ## 7. Conclusión

@@ -14,11 +14,11 @@
 
 ## Pendiente de cliente
 
-| #   | Dato requerido           | Estado actual                                                        | Fuente a actualizar                                                             | Impacto                                                           |
-| --- | ------------------------ | -------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| 1   | Dominio `.cl` definitivo | `https://www.tudominio.cl` en local; `https://777rt.github.io` en CI | `src/data/site.ts`, `.github/workflows/deploy.yml`, `astro.config.ts` si aplica | Canonical, OG, sitemap, robots y URL pública final                |
-| 2   | Decisión de base path    | `BASE_PATH: /Lignum` provisional                                     | `astro.config.ts` y workflows                                                   | Determina `base: '/'` o mantener `base: '/Lignum'` tras la compra |
-| 3   | Testimonios verificados  | Array vacío a propósito en `src/components/home/Testimonials.astro`  | `src/components/home/Testimonials.astro`                                        | Solo cuando el cliente entregue citas autorizadas                 |
+| #   | Dato requerido           | Estado actual                                                       | Fuente a actualizar                                                              | Impacto                                                           |
+| --- | ------------------------ | ------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 1   | Dominio `.cl` definitivo | `https://lignumltda.cl` en local; `https://lignumltda.cl` en CI     | `src/data/site.ts`, `.github/workflows/deploy.yml`, `astro.config.mjs` si aplica | Canonical, OG, sitemap, robots y URL pública final                |
+| 2   | Decisión de base path    | `BASE_PATH=/` provisional                                           | `astro.config.mjs` y workflows                                                   | Determina `base: '/'` o mantener `base: '/Lignum'` tras la compra |
+| 3   | Testimonios verificados  | Array vacío a propósito en `src/components/home/Testimonials.astro` | `src/components/home/Testimonials.astro`                                         | Solo cuando el cliente entregue citas autorizadas                 |
 
 ## No bloqueante
 
@@ -27,7 +27,7 @@
 
 ## Antes de publicar
 
-Una vez confirmados dominio y base path:
+Antes de publicar en Cloudflare Pages:
 
 ```bash
 npm run format:check

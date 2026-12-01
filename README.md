@@ -33,18 +33,18 @@ npm install
 
 ## Comandos
 
-| Comando                       | Descripción                                               |
-| ----------------------------- | --------------------------------------------------------- |
-| `npm run dev`                 | Servidor de desarrollo en `http://localhost:4321/Lignum/` |
-| `npm run build`               | Build de producción en `dist/`                            |
-| `npm run preview`             | Previsualiza el build local                               |
-| `npm run check`               | Type-check de Astro, incluye archivos `.astro`            |
-| `npm run lint`                | ESLint con `--max-warnings=0`                             |
-| `npm run lint:fix`            | ESLint con autocorrección                                 |
-| `npm run format`              | Prettier: formatea todo el proyecto                       |
-| `npm run format:check`        | Prettier: verifica el formato                             |
-| `npm test`                    | Playwright en Chromium, Firefox y WebKit                  |
-| `npm test -- --reporter=line` | Suite completa con reporte en línea                       |
+| Comando                       | Descripción                                        |
+| ----------------------------- | -------------------------------------------------- |
+| `npm run dev`                 | Servidor de desarrollo en `http://localhost:4321/` |
+| `npm run build`               | Build de producción en `dist/`                     |
+| `npm run preview`             | Previsualiza el build local                        |
+| `npm run check`               | Type-check de Astro, incluye archivos `.astro`     |
+| `npm run lint`                | ESLint con `--max-warnings=0`                      |
+| `npm run lint:fix`            | ESLint con autocorrección                          |
+| `npm run format`              | Prettier: formatea todo el proyecto                |
+| `npm run format:check`        | Prettier: verifica el formato                      |
+| `npm test`                    | Playwright en Chromium, Firefox y WebKit           |
+| `npm test -- --reporter=line` | Suite completa con reporte en línea                |
 
 ## Estructura de carpetas
 
@@ -127,7 +127,7 @@ La fuente única es `src/data/site.ts`:
 - Instagram: `https://www.instagram.com/lignum_ltda`.
 - Cobertura: Región Metropolitana y sus alrededores.
 - Horario: Lunes a Domingo, 08:00 a 19:00.
-- Dominio: `https://www.tudominio.cl`, provisional hasta comprar el `.cl` definitivo.
+- Dominio: `https://lignumltda.cl` (producci?n).
 
 El dominio alimenta canonical, Open Graph, sitemap y JSON-LD. Los tokens de Tailwind v4 se definen en `src/styles/global.css` y deben sincronizarse con `colors` de `site.ts`.
 

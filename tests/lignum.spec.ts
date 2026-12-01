@@ -1,6 +1,7 @@
 import { expect, test, type Page, type Response } from '@playwright/test';
 
-const BASE_PATH = '/Lignum';
+const BASE_PATH = process.env.BASE_PATH ?? '/';
+const BASE_PREFIX = BASE_PATH === '/' ? '' : `/${BASE_PATH.replace(/^\/+|\/+$/g, '')}`;
 const WHATSAPP_NUMBER = '56995820797';
 const PHONE_LABEL = '+56 9 9582 0797';
 const PHONE_HREF = 'tel:+56995820797';
@@ -43,7 +44,7 @@ type Diagnostics = {
 function routeTarget(path: string): string {
   // Con trailingSlash: 'always', las rutas de página terminan en /
   const withSlash = path === '/' ? '/' : `${path}/`;
-  return `${BASE_PATH}${withSlash}`;
+  return `${BASE_PREFIX}${withSlash}`;
 }
 
 async function openRoute(
@@ -63,13 +64,13 @@ async function openRoute(
   });
   page.on('response', (response) => {
     const url = new URL(response.url());
-    const isLocal = url.pathname === BASE_PATH || url.pathname.startsWith(`${BASE_PATH}/`);
+    const isLocal =
+      BASE_PREFIX === '' ||
+      url.pathname === BASE_PREFIX ||
+      url.pathname.startsWith(`${BASE_PREFIX}/`);
     if (!isLocal || response.status() < 400) return;
-    if (
-      path === '/404' &&
-      url.pathname === `${BASE_PATH}/404` &&
-      response.request().isNavigationRequest()
-    ) {
+    const local404 = `${BASE_PREFIX}/404`;
+    if (path === '/404' && url.pathname === local404 && response.request().isNavigationRequest()) {
       return;
     }
     diagnostics.failedResources.push(`${response.status()} ${url.pathname}`);
@@ -93,7 +94,7 @@ async function scrollThroughPage(page: Page): Promise<void> {
 
 function parseHref(href: string): URL | null {
   try {
-    return new URL(href, `http://playwright.local${BASE_PATH}/`);
+    return new URL(href, `http://playwright.local${BASE_PREFIX}/`);
   } catch {
     return null;
   }
@@ -111,7 +112,7 @@ for (const route of ROUTES) {
         expect(response?.status()).toBe(200);
       }
       await expect(page).toHaveURL(
-        new RegExp(`${BASE_PATH}${route.path === '/' ? '/?' : `${route.path}/`}`)
+        new RegExp(`${BASE_PREFIX}${route.path === '/' ? '/?' : `${route.path}/`}`)
       );
 
       const title = (await page.title()).trim();
@@ -119,7 +120,7 @@ for (const route of ROUTES) {
       expect(title).not.toContain('(PLACEHOLDER)');
 
       const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
-      expect(ogImage, 'og:image debe usar el base path').toContain(`${BASE_PATH}/og-image.jpg`);
+      expect(ogImage, 'og:image debe usar el base path').toContain(`${BASE_PREFIX}/og-image.jpg`);
 
       const mainText = (await page.locator('main#contenido').innerText()).trim();
       expect(mainText.length).toBeGreaterThan(20);
@@ -156,7 +157,9 @@ for (const route of ROUTES) {
         }
         if (url.origin === 'http://playwright.local') {
           const respectsBase =
-            url.pathname === BASE_PATH || url.pathname.startsWith(`${BASE_PATH}/`);
+            BASE_PREFIX === '' ||
+            url.pathname === BASE_PREFIX ||
+            url.pathname.startsWith(`${BASE_PREFIX}/`);
           if (!respectsBase) invalidBase.push(href);
           else internal.add(`${url.pathname}${url.search}`);
           continue;
@@ -165,11 +168,11 @@ for (const route of ROUTES) {
         else if (!url.hostname) invalidExternal.push(href);
       }
 
-      expect(invalidBase, `Enlaces que no respetan ${BASE_PATH}`).toEqual([]);
+      expect(invalidBase, `Enlaces que no respetan ${BASE_PREFIX}`).toEqual([]);
       expect(invalidExternal, 'Enlaces con destino no válido').toEqual([]);
       expect(internal.size).toBeGreaterThan(0);
 
-      const origin = baseURL ?? `http://127.0.0.1:4331${BASE_PATH}`;
+      const origin = baseURL ?? `http://127.0.0.1:4331${BASE_PREFIX}`;
       for (const href of internal) {
         const url = new URL(href, origin).toString();
         const response = await request.get(url);
@@ -249,11 +252,15 @@ for (const route of ROUTES) {
         .map((image) => image.src);
       expect(brokenImages, 'Imágenes que no cargan').toEqual([]);
 
-      const origin = baseURL ?? `http://127.0.0.1:4331${BASE_PATH}`;
+      const origin = baseURL ?? `http://127.0.0.1:4331${BASE_PREFIX}`;
       const wrongBaseImages = images
         .filter((image) => {
           const url = new URL(image.src, origin);
-          return url.pathname !== BASE_PATH && !url.pathname.startsWith(`${BASE_PATH}/`);
+          return (
+            BASE_PREFIX !== '' &&
+            url.pathname !== BASE_PREFIX &&
+            !url.pathname.startsWith(`${BASE_PREFIX}/`)
+          );
         })
         .map((image) => image.src);
       expect(wrongBaseImages, 'Imágenes locales fuera del base path').toEqual([]);
@@ -283,15 +290,15 @@ for (const route of ROUTES) {
         for (const source of video.sources) {
           const url = new URL(source, origin);
           expect(
-            url.pathname.startsWith(`${BASE_PATH}/`),
-            `Vídeo fuera de ${BASE_PATH}`
+            url.pathname.startsWith(`${BASE_PREFIX}/`),
+            `Vídeo fuera de ${BASE_PREFIX}`
           ).toBeTruthy();
           const response = await request.head(url.toString());
           expect(response.ok(), `Recurso de vídeo no disponible: ${source}`).toBeTruthy();
         }
         if (video.poster) {
           const posterUrl = new URL(video.poster, origin);
-          expect(posterUrl.pathname.startsWith(`${BASE_PATH}/`)).toBeTruthy();
+          expect(posterUrl.pathname.startsWith(`${BASE_PREFIX}/`)).toBeTruthy();
           const response = await request.head(posterUrl.toString());
           expect(response.ok(), `Póster no disponible: ${video.poster}`).toBeTruthy();
         }
@@ -441,7 +448,7 @@ test.describe('Fichas de servicio', () => {
 
       for (const slug of SERVICE_SLUGS) {
         expect(hrefs, `${path} debe enlazar /servicios/${slug}`).toContain(
-          `${BASE_PATH}/servicios/${slug}/`
+          `${BASE_PREFIX}/servicios/${slug}/`
         );
       }
     }
@@ -478,16 +485,16 @@ test.describe('Auditoría técnica', () => {
   });
 
   test('/blog no se indexa ni aparece en el sitemap', async ({ request, baseURL }) => {
-    const origin = baseURL ?? `http://127.0.0.1:4331${BASE_PATH}`;
-    const blog = await request.get(new URL(`${BASE_PATH}/blog/`, origin).toString());
+    const origin = baseURL ?? `http://127.0.0.1:4331${BASE_PREFIX}`;
+    const blog = await request.get(new URL(`${BASE_PREFIX}/blog/`, origin).toString());
     expect(blog.ok()).toBeTruthy();
     expect(await blog.text()).toContain('name="robots" content="noindex, nofollow"');
 
-    const sitemap = await request.get(new URL(`${BASE_PATH}/sitemap-0.xml`, origin).toString());
+    const sitemap = await request.get(new URL(`${BASE_PREFIX}/sitemap-0.xml`, origin).toString());
     expect(sitemap.ok()).toBeTruthy();
     const xml = await sitemap.text();
-    expect(xml).not.toContain(`${BASE_PATH}/blog/`);
-    expect(xml).toContain(`${BASE_PATH}/privacidad/`);
+    expect(xml).not.toContain(`${BASE_PREFIX}/blog/`);
+    expect(xml).toContain(`${BASE_PREFIX}/privacidad/`);
   });
 
   test('el foco usa un color con contraste suficiente sobre fondo claro', async ({ page }) => {
@@ -527,9 +534,9 @@ test.describe('Auditoría técnica', () => {
   test('la política de privacidad está enlazada y disponible', async ({ page }) => {
     await openRoute(page, '/contacto');
     const enlace = page.getByRole('link', { name: 'Política de Privacidad' }).first();
-    await expect(enlace).toHaveAttribute('href', `${BASE_PATH}/privacidad/`);
+    await expect(enlace).toHaveAttribute('href', `${BASE_PREFIX}/privacidad/`);
     await enlace.click();
-    await expect(page).toHaveURL(`${BASE_PATH}/privacidad/`);
+    await expect(page).toHaveURL(`${BASE_PREFIX}/privacidad/`);
     await expect(page.locator('h1')).toContainText('Política de Privacidad');
     await expect(page.getByText('Ley N° 19.496')).toBeVisible();
   });

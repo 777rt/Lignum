@@ -127,7 +127,7 @@ Candidatas evaluadas (y por qué no se auto-asignan):
 
 1. **Pipeline existente ya es correcto:** todas las fotos se importan como módulos (`@/assets/images/<catalogo>/…`) y se renderizan con `<img src={img.src} width height loading decoding>`; Astro emite variantes con hash en `/_astro/`. No migrar a rutas públicas.
 2. **`loading`/prioridad:** ya adecuado (hero `eager` + `fetchpriority="high"`; resto `lazy`). Preservar.
-3. **Anchos de servicio:** si se ajusta `astro.config.ts` en fase de implementación, declarar `image.experimentalResponsiveWidths` o `service.config.widths` acorde a los slots reales (tarjeta 16/10 ~700 px útiles, galería ~800 px, hero ~1600 px) para limitar el número de variantes generadas.
+3. **Anchos de servicio:** si se ajusta `astro.config.mjs` en fase de implementación, declarar `image.experimentalResponsiveWidths` o `service.config.widths` acorde a los slots reales (tarjeta 16/10 ~700 px útiles, galería ~800 px, hero ~1600 px) para limitar el número de variantes generadas.
 4. **Calidad:** valorar `image.quality` ~75–80 para balance visual/peso; no bajar de 70 (fotografía natural, textura de follaje — DESIGN §8.1).
 5. **Pósters de vídeo:** se sirven ya optimizados (≤85 KB); no tocar.
 6. **No pre-comprimir fuentes JPEG** por debajo de su resolución actual: se conservan como máster.
@@ -177,7 +177,7 @@ Recomendaciones P3:
 
 ### P2 — Optimización de imágenes
 
-6. Ajustar anchos/calidad del servicio de imágenes de Astro (§5.3–5.4). _Archivo:_ `astro.config.ts` (+ smoke de build).
+6. Ajustar anchos/calidad del servicio de imágenes de Astro (§5.3–5.4). _Archivo:_ `astro.config.mjs` (+ smoke de build).
 7. Verificar tamaños LCP en el hero tras cualquier cambio (mantener `fetchpriority="high"`).
 
 ### P3 — Vídeos y extras

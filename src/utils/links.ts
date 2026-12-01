@@ -1,11 +1,11 @@
 /**
  * Helpers de rutas internas.
  *
- * El sitio puede servirse bajo un base path (p. ej. GitHub Pages en /Lignum/),
- * por lo que los enlaces lógicos ("/servicios") deben prefijarse con
- * import.meta.env.BASE_URL antes de renderizarse.
+ * Los enlaces lógicos ("/servicios") se prefijan con `import.meta.env.BASE_URL`
+ * para respetar el base path configurado. En Cloudflare Pages la producción
+ * usa `/`, pero la lógica sigue siendo compatible con previews con subruta.
  *
- * Con `trailingSlash: 'always'` en astro.config.ts, todas las rutas de página
+ * Con `trailingSlash: 'always'` en astro.config.mjs, todas las rutas de página
  * deben terminar en `/`. Los assets con extensión (.webp, .jpg, .xml, etc.)
  * y URLs externas (http://, https://, mailto:, tel:, #hash) no se modifican.
  */

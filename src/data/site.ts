@@ -6,7 +6,7 @@ export type NavigationLink = {
 };
 
 export type SiteConfig = {
-  /** Dominio real del sitio. PROVISIONAL: reemplazar tras la compra. */
+  /** Dominio canónico público del sitio (producción). */
   url: string;
   name: string;
   legalName: string;
@@ -46,14 +46,14 @@ export type SiteConfig = {
 };
 
 /**
- * En CI (GitHub Pages) la URL se inyecta con `SITE_URL`; en local se usa la
- * provisional. `process` solo se lee en tiempo de build y se protege con
- * `typeof` porque este módulo también llega al navegador.
+ * En CI/Cloudflare Pages la URL se puede inyectar con `SITE_URL`.
+ * `process` solo se lee en tiempo de build y se protege con `typeof`
+ * porque este módulo también puede evaluarse en contextos de navegador.
  */
 const envUrl = typeof process !== 'undefined' ? process.env.SITE_URL : undefined;
 
 export const SITE = {
-  url: envUrl ?? 'https://www.tudominio.cl', // PROVISIONAL: dominio no comprado.
+  url: envUrl ?? 'https://lignumltda.cl',
   name: 'Lignum',
   legalName: 'Construcción y Mantenciones de Espacios Verdes Limitada',
   description:

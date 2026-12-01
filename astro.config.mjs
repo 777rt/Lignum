@@ -2,14 +2,16 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-const SITE_URL = process.env.SITE_URL || 'https://www.tudominio.cl';
+// Dominio definitivo de producción. En entornos de preview/CI se puede sobrescribir con SITE_URL.
+const SITE_URL = process.env.SITE_URL || 'https://lignumltda.cl';
 
 function normalizeBase(value) {
   if (!value || value === '/' || value === '') return '/';
   return `/${value.replace(/^\/+|\/+$/g, '')}`;
 }
 
-const BASE_PATH = normalizeBase(process.env.BASE_PATH ?? '/Lignum');
+// Producción en Cloudflare Pages sirve desde la raíz del dominio.
+const BASE_PATH = normalizeBase(process.env.BASE_PATH ?? '/');
 
 export default defineConfig({
   site: SITE_URL,

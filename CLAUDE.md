@@ -24,7 +24,7 @@ Consult these guides before working on related tasks:
 ## Estado actual de Lignum
 
 - Teléfono y WhatsApp confirmados: `+56 9 9582 0797`, dígitos `56995820797`, centralizados en `src/data/site.ts`.
-- Dominio provisional: `https://www.tudominio.cl`. Mantener `BASE_PATH: /Lignum` hasta comprar el `.cl` y decidir `base: '/'` o `base: '/Lignum'`.
+- Dominio de producci?n: `https://lignumltda.cl`. `BASE_PATH=/` en Cloudflare Pages; mantener coherencia entre `SITE_URL`, `astro.config.mjs` y workflows.
 - Hero y Footer usan ondas verdes orgánicas aprobadas. No modificar el aspecto visual ni las capas del Hero.
 - Fotografías organizadas por catálogo en `src/assets/images/` y `src/assets/videos/`. Cinco fichas activas en `/servicios/[slug]`.
 - Pendientes reales del cliente: compra del dominio `.cl`, decisión de base path y testimonios verificados cuando existan. No inventar datos, cifras ni precios.

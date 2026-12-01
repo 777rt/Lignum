@@ -136,7 +136,8 @@ export function buildLocalBusinessSchema(): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@id': businessId,
-    '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
+    // Tipos coherentes con el negocio real: jardinería/paisajismo y mantenimiento de espacios verdes.
+    '@type': ['LocalBusiness', 'LandscapingBusiness', 'HomeAndConstructionBusiness'],
     name: SITE.name,
     legalName: SITE.legalName,
     image: workImageUrl,
