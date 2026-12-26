@@ -8,14 +8,15 @@ import { generateWhatsAppLink } from '@/utils/whatsapp';
 
 const zonas = [SITE.coverage];
 // Datos derivados de SITE para evitar desincronización en el fallback sin JS.
-const whatsappHref = generateWhatsAppLink();
+const whatsappFallbackHref = generateWhatsAppLink();
 ---
 
 <form
   id="formulario-cotizacion"
   class="rounded-lg border border-stone-200/70 bg-surface p-6 md:p-8"
   aria-labelledby="titulo-formulario"
-  method="post"
+  method="get"
+  action="#formulario-cotizacion"
   novalidate
 >
   <h2 id="titulo-formulario" class="font-display text-2xl font-bold tracking-[-0.01em]">
@@ -42,6 +43,7 @@ const whatsappHref = generateWhatsAppLink();
         name="nombre"
         type="text"
         required
+        maxlength="80"
         autocomplete="name"
         aria-describedby="cot-nombre-error"
         class="field-input"
@@ -58,6 +60,7 @@ const whatsappHref = generateWhatsAppLink();
         id="cot-telefono"
         name="telefono"
         type="tel"
+        maxlength="30"
         autocomplete="tel"
         inputmode="tel"
         class="field-input"
@@ -94,6 +97,7 @@ const whatsappHref = generateWhatsAppLink();
         name="comuna"
         type="text"
         list="lista-comunas"
+        maxlength="80"
         autocomplete="address-level2"
         class="field-input"
         placeholder="Ej: Región Metropolitana"
@@ -113,10 +117,22 @@ const whatsappHref = generateWhatsAppLink();
         id="cot-descripcion"
         name="descripcion"
         rows={4}
+        maxlength="800"
         class="field-input resize-y"
         placeholder="Describe brevemente qué necesitas, medidas aproximadas, tipo de espacio, etc."
       ></textarea>
     </div>
+
+    {/* Honeypot anti-bots: oculto para personas, atrapable por envíos automáticos. */}
+    <input
+      type="text"
+      name="website"
+      id="cot-website"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+      class="hidden"
+    />
   </div>
 
   <Button type="submit" size="lg" class="mt-7 w-full sm:w-auto">
@@ -146,7 +162,7 @@ const whatsappHref = generateWhatsAppLink();
       Para solicitar tu cotización, escríbenos por{' '}
       <a
         class="underline underline-offset-4"
-        href={whatsappHref}
+        href={whatsappFallbackHref}
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -223,11 +239,23 @@ const whatsappHref = generateWhatsAppLink();
       errores.clear();
 
       const datos = new FormData(formulario);
-      const nombre = String(datos.get('nombre') ?? '').trim();
+      // Honeypot: si el campo oculto tiene valor, es un bot; no enviar ni abrir WhatsApp.
+      if (String(datos.get('website') ?? '').trim()) return;
+
+      // Recortar longitudes para que el mensaje de WhatsApp no exceda límites razonables.
+      const nombre = String(datos.get('nombre') ?? '')
+        .trim()
+        .slice(0, 80);
       const servicio = String(datos.get('servicio') ?? '').trim();
-      const telefono = String(datos.get('telefono') ?? '').trim();
-      const comuna = String(datos.get('comuna') ?? '').trim();
-      const descripcion = String(datos.get('descripcion') ?? '').trim();
+      const telefono = String(datos.get('telefono') ?? '')
+        .trim()
+        .slice(0, 30);
+      const comuna = String(datos.get('comuna') ?? '')
+        .trim()
+        .slice(0, 80);
+      const descripcion = String(datos.get('descripcion') ?? '')
+        .trim()
+        .slice(0, 800);
 
       if (!nombre) errores.set('cot-nombre', 'Ingresa tu nombre.');
       if (!servicio) errores.set('cot-servicio', 'Selecciona un servicio.');
@@ -257,12 +285,18 @@ const whatsappHref = generateWhatsAppLink();
         lineas.push('', `Teléfono: ${telefono}`);
       }
 
+      const url = generateWhatsAppLink(lineas.join('\n').trim());
+      const popup = window.open(url, '_blank', 'noopener,noreferrer');
+      // Si el bloqueador de popups rechaza window.open, reintentar con un ancla
+      // temporal dentro del mismo gesto de usuario.
+      if (!popup) {
+        const ancla = document.createElement('a');
+        ancla.href = url;
+        ancla.target = '_blank';
+        ancla.rel = 'noopener noreferrer';
+        ancla.click();
+      }
       mostrarEstado('Abriendo WhatsApp con tu mensaje listo.', 'exito');
-      void window.open(
-        generateWhatsAppLink(lineas.join('\n').trim()),
-        '_blank',
-        'noopener,noreferrer'
-      );
     });
   }
 </script>
