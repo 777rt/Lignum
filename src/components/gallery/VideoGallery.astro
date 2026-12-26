@@ -89,10 +89,14 @@ const resolvedItems = await Promise.all(
                   ? 'relative z-10 h-full w-full bg-transparent'
                   : 'aspect-video w-full bg-forest-950',
               ]}
+              width={item.orientation === 'portrait' ? 720 : 1280}
+              height={item.orientation === 'portrait' ? 1280 : 720}
               muted
               loop
               preload="none"
               playsinline
+              disablepictureinpicture
+              controlslist="nodownload nofullscreen noremoteplayback"
               poster={item.posterSrc}
               data-scroll-video
             >
@@ -149,6 +153,12 @@ const resolvedItems = await Promise.all(
 
   if (shells.length > 0) {
     const reduced = prefersReducedMotion();
+    // Ahorro de datos: no auto-reproducir videos si el navegador lo solicita.
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection;
+    const ahorroDatos = connection?.saveData === true;
+    // Reproducción exclusiva: referencia al único video activo en la página.
+    let videoActivo: HTMLVideoElement | null = null;
 
     for (const shell of shells) {
       const video = shell.querySelector<HTMLVideoElement>('video[data-scroll-video]');
@@ -174,11 +184,19 @@ const resolvedItems = await Promise.all(
       button.addEventListener('click', () => {
         void toggle();
       });
-      video.addEventListener('play', () => syncButton(video, button));
-      video.addEventListener('pause', () => syncButton(video, button));
+      video.addEventListener('play', () => {
+        // Si el usuario reproduce manualmente otro clip, pausar el activo.
+        if (videoActivo && videoActivo !== video) videoActivo.pause();
+        videoActivo = video;
+        syncButton(video, button);
+      });
+      video.addEventListener('pause', () => {
+        if (videoActivo === video) videoActivo = null;
+        syncButton(video, button);
+      });
     }
 
-    if (!reduced) {
+    if (!reduced && !ahorroDatos) {
       const observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
@@ -186,17 +204,19 @@ const resolvedItems = await Promise.all(
             const button =
               video.parentElement?.querySelector<HTMLButtonElement>('[data-video-toggle]');
             if (entry.isIntersecting) {
+              if (videoActivo && videoActivo !== video) videoActivo.pause();
               video.muted = true;
               void video.play().catch(() => {
                 /* Autoplay bloqueado: queda póster y control manual. */
               });
             } else if (!video.paused) {
               video.pause();
+              if (videoActivo === video) videoActivo = null;
             }
             if (button) syncButton(video, button);
           }
         },
-        { threshold: 0.25 }
+        { threshold: 0.5 }
       );
 
       for (const shell of shells) {
