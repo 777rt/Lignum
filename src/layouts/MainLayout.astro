@@ -22,6 +22,8 @@ interface Props {
   canonicalPath?: string;
   /** Imagen para Open Graph / Twitter. URL absoluta o ruta interna. */
   image?: string;
+  /** Texto alternativo de la imagen Open Graph. */
+  imageAlt?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
   /** Estructuras JSON-LD (Schema.org) a incluir en esta página. */
@@ -33,6 +35,7 @@ const {
   description,
   canonicalPath = Astro.url.pathname,
   image = SITE.ogImage,
+  imageAlt = 'Jardín mantenido por Lignum Ltda., servicios de jardinería y paisajismo en la Región Metropolitana',
   type = 'website',
   noindex = false,
   schema = [],
@@ -73,11 +76,16 @@ const ogImage = image ? new URL(withBase(image), SITE.url).toString() : '';
     {metaDescription && <meta property="og:description" content={metaDescription} />}
     <meta property="og:url" content={canonical} />
     {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:width" content="1200" />}
+    {ogImage && <meta property="og:image:height" content="630" />}
+    {ogImage && <meta property="og:image:type" content="image/jpeg" />}
+    {ogImage && <meta property="og:image:alt" content={imageAlt} />}
 
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={fullTitle} />
     {metaDescription && <meta name="twitter:description" content={metaDescription} />}
     {ogImage && <meta name="twitter:image" content={ogImage} />}
+    {ogImage && <meta name="twitter:image:alt" content={imageAlt} />}
 
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
