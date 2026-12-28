@@ -234,10 +234,10 @@ export function buildFAQPageSchema(faqs: ServiceFAQ[] | null | undefined): FAQPa
     .map((faq) => ({ q: faq.q.trim(), a: faq.a.trim() }))
     .filter(({ q, a }) => q.length > 0 && a.length > 0 && !estaPendiente(q) && !estaPendiente(a))
     .map(({ q, a }) => ({
-      '@type': 'Question',
+      '@type': 'Question' as const,
       name: q,
       acceptedAnswer: {
-        '@type': 'Answer',
+        '@type': 'Answer' as const,
         text: a,
       },
     }));
