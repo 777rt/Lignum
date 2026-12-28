@@ -41,7 +41,6 @@ export const MANTENCION_IMAGES: ImageMetadata[] = [
   imgAreaVerdeLineasCorte,
   imgCanteraLimpia,
   imgCanteraEstrelicias,
-  imgLogoArboles,
   imgJardinPiscinaMontanas,
   imgJardinCespedPerros,
 ];

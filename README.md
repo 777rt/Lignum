@@ -22,7 +22,7 @@ No se usan React, Vue, Svelte, backend, base de datos ni CMS. El sitio se compil
 
 ## Requisitos
 
-- Node.js >= 22.12
+- Node.js >= 22.23.4
 - npm 10+
 
 ## Instalación
