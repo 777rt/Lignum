@@ -6,7 +6,7 @@ import { SITE } from '@/data/site';
 import { withBase } from '@/utils/links';
 import { generateWhatsAppLink } from '@/utils/whatsapp';
 
-const zonas = [SITE.coverage];
+const zonas = SITE.coverageCommunes;
 // Datos derivados de SITE para evitar desincronización en el fallback sin JS.
 const whatsappFallbackHref = generateWhatsAppLink();
 ---

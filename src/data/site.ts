@@ -26,6 +26,8 @@ export type SiteConfig = {
     range: string;
   };
   coverage: string;
+  /** Comunas oficiales de la Región Metropolitana cubiertas por el servicio. */
+  coverageCommunes: readonly string[];
   navigation: NavigationLink[];
   logo: {
     path: string;
@@ -52,6 +54,62 @@ export type SiteConfig = {
  */
 const envUrl = typeof process !== 'undefined' ? process.env.SITE_URL : undefined;
 
+/** 52 comunas oficiales de la Región Metropolitana de Santiago, ordenadas alfabéticamente. */
+export const coverageCommunes = [
+  'Alhué',
+  'Buin',
+  'Calera de Tango',
+  'Cerrillos',
+  'Cerro Navia',
+  'Colina',
+  'Conchalí',
+  'Curacaví',
+  'El Bosque',
+  'El Monte',
+  'Estación Central',
+  'Huechuraba',
+  'Independencia',
+  'Isla de Maipo',
+  'La Cisterna',
+  'La Florida',
+  'La Granja',
+  'La Pintana',
+  'La Reina',
+  'Lampa',
+  'Las Condes',
+  'Lo Barnechea',
+  'Lo Espejo',
+  'Lo Prado',
+  'Macul',
+  'Maipú',
+  'María Pinto',
+  'Melipilla',
+  'Ñuñoa',
+  'Padre Hurtado',
+  'Paine',
+  'Pedro Aguirre Cerda',
+  'Peñaflor',
+  'Peñalolén',
+  'Pirque',
+  'Providencia',
+  'Pudahuel',
+  'Puente Alto',
+  'Quilicura',
+  'Quinta Normal',
+  'Recoleta',
+  'Renca',
+  'San Bernardo',
+  'San Joaquín',
+  'San José de Maipo',
+  'San Miguel',
+  'San Pedro',
+  'San Ramón',
+  'Santiago',
+  'Talagante',
+  'Tiltil',
+  'Vitacura',
+] as const;
+
 export const SITE = {
   url: envUrl ?? 'https://lignumltda.cl',
   name: 'Lignum',
@@ -71,6 +129,7 @@ export const SITE = {
     range: '08:00 - 19:00',
   },
   coverage: 'la Región Metropolitana de Santiago',
+  coverageCommunes,
   navigation: [
     { label: 'Inicio', href: '/' },
     { label: 'Servicios', href: '/servicios' },

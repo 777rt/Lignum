@@ -5,7 +5,7 @@
  * funciones concentran la lógica de títulos, canonicals y JSON-LD.
  */
 
-import { SITE } from '@/data/site';
+import { SITE, coverageCommunes } from '@/data/site';
 import type { Service } from '@/data/services';
 import { withBase } from '@/utils/links';
 
@@ -53,6 +53,28 @@ function buildAssetURL(path: string): string {
   return new URL(withBase(path), SITE.url).toString();
 }
 
+/** Entradas de `areaServed`: las 52 comunas de la RM y la región completa. */
+type AreaServed = {
+  '@type': 'City' | 'AdministrativeArea';
+  name: string;
+  addressCountry: 'CL';
+}[];
+
+function buildCoverageAreaServed(): AreaServed {
+  return [
+    ...coverageCommunes.map<AreaServed[number]>((name) => ({
+      '@type': 'City',
+      name,
+      addressCountry: 'CL',
+    })),
+    {
+      '@type': 'AdministrativeArea',
+      name: 'Región Metropolitana de Santiago',
+      addressCountry: 'CL',
+    },
+  ];
+}
+
 /** Schema.org: Organización. */
 export function buildOrganizationSchema(): JsonLd {
   const siteUrl = buildCanonicalURL('/');
@@ -68,6 +90,7 @@ export function buildOrganizationSchema(): JsonLd {
     logo: buildAssetURL(SITE.logo.path),
     email: SITE.email,
     sameAs: [SITE.instagramUrl],
+    areaServed: buildCoverageAreaServed(),
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: SITE.phone,
@@ -149,18 +172,7 @@ export function buildLocalBusinessSchema(): JsonLd {
       addressRegion: 'Región Metropolitana',
       addressCountry: 'CL',
     },
-    areaServed: [
-      {
-        '@type': 'City',
-        name: 'Santiago',
-        addressCountry: 'CL',
-      },
-      {
-        '@type': 'AdministrativeArea',
-        name: 'Región Metropolitana de Santiago',
-        addressCountry: 'CL',
-      },
-    ],
+    areaServed: buildCoverageAreaServed(),
     openingHoursSpecification: horarios,
     contactPoint: {
       '@type': 'ContactPoint',
@@ -190,18 +202,7 @@ export function buildServiceSchema(service: Service): JsonLd {
     provider: {
       '@id': businessId,
     },
-    areaServed: [
-      {
-        '@type': 'City',
-        name: 'Santiago',
-        addressCountry: 'CL',
-      },
-      {
-        '@type': 'AdministrativeArea',
-        name: 'Región Metropolitana de Santiago',
-        addressCountry: 'CL',
-      },
-    ],
+    areaServed: buildCoverageAreaServed(),
   };
 }
 
