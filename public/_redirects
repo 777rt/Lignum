@@ -1,1 +1,5 @@
-https://www.lignumltda.cl/* https://lignumltda.cl/:splat 301!
+# Cloudflare Pages _redirects solo admite rutas relativas (sin esquema ni host).
+# La canonicalización www.lignumltda.cl -> lignumltda.cl (301) se configura en
+# Cloudflare > Rules > Redirect Rules (Bulk Redirect), no en este archivo.
+# El sitio usa trailingSlash: 'always' en astro.config.mjs: withBase() emite
+# enlaces internos con barra final que apuntan a los index.html del build.

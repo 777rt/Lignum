@@ -25,17 +25,18 @@ export function withBase(path: string): string {
   if (!path.startsWith('/')) return path;
 
   const base = normalizedBase();
-  if (base === '') return path;
-  if (path === base || path.startsWith(`${base}/`)) return path;
 
   // URLs con hash, query, o extensiones de asset: no agregar barra final
   if (path.includes('#') || path.includes('?') || ASSET_EXTENSIONS.test(path)) {
-    return path === '/' ? `${base}/` : `${base}${path}`;
+    return `${base}${path}`;
   }
 
-  // Rutas de página: asegurar barra final
-  const withSlash = path.endsWith('/') ? path : `${path}/`;
-  return path === '/' ? `${base}/` : `${base}${withSlash}`;
+  // Rutas de página: asegurar barra final incluso con base '/', coherente con
+  // `trailingSlash: 'always'` y con los `index.html` del build estático.
+  const withSlash = path === '/' ? '/' : path.endsWith('/') ? path : `${path}/`;
+  if (base === '') return withSlash;
+  if (withSlash === base || withSlash.startsWith(`${base}/`)) return withSlash;
+  return `${base}${withSlash}`;
 }
 
 /** Quita el base path de una ruta para compararla con las rutas lógicas. */
