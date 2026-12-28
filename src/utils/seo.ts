@@ -205,6 +205,51 @@ export function buildServiceSchema(service: Service): JsonLd {
   };
 }
 
+/** Pregunta y respuesta de una ficha de servicio. */
+type ServiceFAQ = NonNullable<Service['faqs']>[number];
+
+/** Schema.org: preguntas frecuentes (FAQPage). */
+type FAQPageSchema = {
+  '@context': 'https://schema.org';
+  '@type': 'FAQPage';
+  mainEntity: {
+    '@type': 'Question';
+    name: string;
+    acceptedAnswer: {
+      '@type': 'Answer';
+      text: string;
+    };
+  }[];
+};
+
+/**
+ * Schema.org: FAQPage a partir de las preguntas frecuentes de una ficha.
+ *
+ * Devuelve null si no hay preguntas válidas (vacías o marcadas como borrador)
+ * para no inyectar JSON-LD vacío ni publicar texto pendiente de confirmación.
+ */
+export function buildFAQPageSchema(faqs: ServiceFAQ[] | null | undefined): FAQPageSchema | null {
+  const mainEntity = (faqs ?? [])
+    .map((faq) => ({ q: faq.q.trim(), a: faq.a.trim() }))
+    .filter(({ q, a }) => q.length > 0 && a.length > 0 && !estaPendiente(q) && !estaPendiente(a))
+    .map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: a,
+      },
+    }));
+
+  if (mainEntity.length === 0) return null;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity,
+  };
+}
+
 /** Schema.org: migas de pan. */
 export function buildBreadcrumbSchema(crumbs: { name: string; path: string }[]): JsonLd {
   return {

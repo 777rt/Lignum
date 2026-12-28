@@ -7,7 +7,12 @@ import Container from '@/components/ui/Container.astro';
 import VideoGallery from '@/components/gallery/VideoGallery.astro';
 import { SERVICES, type Service } from '@/data/services';
 import { SITE } from '@/data/site';
-import { buildBreadcrumbSchema, buildOrganizationSchema, buildServiceSchema } from '@/utils/seo';
+import {
+  buildBreadcrumbSchema,
+  buildFAQPageSchema,
+  buildOrganizationSchema,
+  buildServiceSchema,
+} from '@/utils/seo';
 import { buildWhatsAppMessage, generateWhatsAppLink } from '@/utils/whatsapp';
 import { withBase } from '@/utils/links';
 
@@ -21,6 +26,7 @@ export function getStaticPaths() {
 
 const { service } = Astro.props;
 const whatsappHref = generateWhatsAppLink(buildWhatsAppMessage({ servicio: service.name }));
+const faqSchema = buildFAQPageSchema(service.faqs);
 const schema = [
   buildOrganizationSchema(),
   buildServiceSchema(service),
@@ -29,6 +35,7 @@ const schema = [
     { name: 'Servicios', path: '/servicios' },
     { name: service.name, path: `/servicios/${service.slug}` },
   ]),
+  ...(faqSchema ? [faqSchema] : []),
 ];
 const fotos =
   service.includeImageInGallery === false
